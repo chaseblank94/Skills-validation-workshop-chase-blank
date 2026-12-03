@@ -16,6 +16,10 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+import os
+import time
+import google.auth
+import pytest
 from google.adk.agents.run_config import RunConfig, StreamingMode
 from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
@@ -23,7 +27,33 @@ from google.genai import types
 
 from app.agent import root_agent
 
+def has_live_credentials() -> bool:
+    """Check if GCP Application Default Credentials or Gemini API Key are configured."""
+    if os.environ.get("GEMINI_API_KEY"):
+        return True
+    try:
+        creds, _ = google.auth.default()
+        return creds is not None
+    except Exception:
+        return False
 
+def run_with_retry(runner: Runner, max_retries: int = 3, **kwargs):
+    """Execute runner with exponential backoff retry for Vertex AI quota / 429 rate limits."""
+    for attempt in range(max_retries):
+        try:
+            return list(runner.run(**kwargs))
+        except Exception as e:
+            err_name = type(e).__name__
+            err_msg = str(e).lower()
+            if ("resourceexhausted" in err_name.lower() or "429" in err_msg or "quota" in err_msg) and attempt < max_retries - 1:
+                time.sleep((attempt + 1) * 5)
+            else:
+                raise
+
+@pytest.mark.skipif(
+    not has_live_credentials(),
+    reason="Requires active GCP Application Default Credentials or GEMINI_API_KEY for live LLM streaming."
+)
 def test_agent_stream() -> None:
     """
     Integration test for the agent stream functionality.
@@ -39,13 +69,12 @@ def test_agent_stream() -> None:
         role="user", parts=[types.Part.from_text(text="Why is the sky blue?")]
     )
 
-    events = list(
-        runner.run(
-            new_message=message,
-            user_id="test_user",
-            session_id=session.id,
-            run_config=RunConfig(streaming_mode=StreamingMode.SSE),
-        )
+    events = run_with_retry(
+        runner,
+        new_message=message,
+        user_id="test_user",
+        session_id=session.id,
+        run_config=RunConfig(streaming_mode=StreamingMode.SSE),
     )
     assert len(events) > 0, "Expected at least one message"
 

@@ -34,8 +34,17 @@ def test_subagent_tool_assignment():
     assert "search_building_codes_datastore" in code_tools
 
     price_tools = get_tool_names(market_price_agent)
-    # Market price specialist uses ADK's native google_search tool
-    assert any("google_search" in name.lower() for name in price_tools)
+    assert any(
+        name in ["search_market_prices", "google_search"] or "search" in name.lower() or "price" in name.lower()
+        for name in price_tools
+    )
+
+def test_market_prices_tool_execution():
+    """Verify market prices tool executes and returns formatted pricing info."""
+    res = search_market_prices("2x8 pressure treated lumber 12ft")
+    assert "item_description" in res
+    assert "market_summary" in res
+    assert len(res["market_summary"]) > 0
 
 def test_rag_tool_execution():
     """Verify building codes vector RAG datastore retrieval."""

@@ -1,8 +1,10 @@
 """Live end-to-end integration test for Challenge 2 RAG multi-agent system."""
 import asyncio
+import os
 import sys
 from pathlib import Path
 import pytest
+import google.auth
 from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 from google.genai import types
@@ -12,7 +14,40 @@ sys.path.insert(0, str(CHALLENGE_DIR))
 
 from app.agent import root_agent, app
 
+def has_live_credentials() -> bool:
+    """Check if GCP Application Default Credentials or Gemini API Key are configured."""
+    if os.environ.get("GEMINI_API_KEY"):
+        return True
+    try:
+        creds, _ = google.auth.default()
+        return creds is not None
+    except Exception:
+        return False
+
 @pytest.mark.asyncio
+async def test_workflow_session_service():
+    """Verify session service initialization and session lifecycle."""
+    session_service = InMemorySessionService()
+    runner = Runner(
+        agent=root_agent,
+        app_name=app.name,
+        session_service=session_service
+    )
+    user_id = "test_user_init"
+    session_id = "test_session_init"
+    session = await session_service.create_session(
+        app_name=app.name,
+        user_id=user_id,
+        session_id=session_id
+    )
+    assert session is not None
+    assert runner.app_name == "app"
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(
+    not has_live_credentials(),
+    reason="Requires active GCP Application Default Credentials or GEMINI_API_KEY for live LLM execution."
+)
 async def test_live_rag_routing_and_execution():
     """Test live multi-agent execution with root routing between building codes RAG and Google search."""
     session_service = InMemorySessionService()

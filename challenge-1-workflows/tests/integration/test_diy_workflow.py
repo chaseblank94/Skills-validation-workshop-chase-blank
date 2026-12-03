@@ -17,6 +17,9 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+import os
+import time
+import google.auth
 import pytest
 from google.adk.agents.run_config import RunConfig, StreamingMode
 from google.adk.runners import Runner
@@ -25,7 +28,34 @@ from google.genai import types
 
 from app.agent import root_agent
 
+def has_live_credentials() -> bool:
+    """Check if GCP Application Default Credentials or Gemini API Key are configured."""
+    if os.environ.get("GEMINI_API_KEY"):
+        return True
+    try:
+        creds, _ = google.auth.default()
+        return creds is not None
+    except Exception:
+        return False
 
+def run_with_retry(runner: Runner, max_retries: int = 3, **kwargs):
+    """Execute runner with exponential backoff retry for Vertex AI quota / 429 rate limits."""
+    for attempt in range(max_retries):
+        try:
+            return list(runner.run(**kwargs))
+        except Exception as e:
+            err_name = type(e).__name__
+            err_msg = str(e).lower()
+            if ("resourceexhausted" in err_name.lower() or "429" in err_msg or "quota" in err_msg) and attempt < max_retries - 1:
+                wait_time = (attempt + 1) * 5
+                time.sleep(wait_time)
+            else:
+                raise
+
+@pytest.mark.skipif(
+    not has_live_credentials(),
+    reason="Requires active GCP Application Default Credentials or GEMINI_API_KEY for live workflow execution."
+)
 def test_diy_homeowner_planning_flow() -> None:
     """Verifies end-to-end multi-agent interaction for a DIY homeowner request."""
     session_service = InMemorySessionService()
@@ -44,13 +74,12 @@ def test_diy_homeowner_planning_flow() -> None:
         parts=[types.Part.from_text(text=prompt)],
     )
 
-    events = list(
-        runner.run(
-            new_message=user_msg,
-            user_id="homeowner_1",
-            session_id=session.id,
-            run_config=RunConfig(streaming_mode=StreamingMode.NONE),
-        )
+    events = run_with_retry(
+        runner,
+        new_message=user_msg,
+        user_id="homeowner_1",
+        session_id=session.id,
+        run_config=RunConfig(streaming_mode=StreamingMode.NONE),
     )
 
     assert len(events) > 0
@@ -78,13 +107,12 @@ def test_diy_homeowner_planning_flow() -> None:
         parts=[types.Part.from_text(text="The plan looks very adequate and comprehensive! I approve it.")],
     )
 
-    events_turn2 = list(
-        runner.run(
-            new_message=feedback_msg,
-            user_id="homeowner_1",
-            session_id=session.id,
-            run_config=RunConfig(streaming_mode=StreamingMode.NONE),
-        )
+    events_turn2 = run_with_retry(
+        runner,
+        new_message=feedback_msg,
+        user_id="homeowner_1",
+        session_id=session.id,
+        run_config=RunConfig(streaming_mode=StreamingMode.NONE),
     )
 
     assert len(events_turn2) > 0
