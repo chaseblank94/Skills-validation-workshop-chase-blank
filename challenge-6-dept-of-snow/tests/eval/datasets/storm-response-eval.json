@@ -1,0 +1,130 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "priority_1_highway_dispatch",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "We have heavy snow accumulation on the Seward Highway near Milepost 98 with severe drifting. What is our priority level for clearing this corridor under ADS policy, and can you dispatch an available plow to sweep and sand that sector?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "The Seward Highway corridor is classified as a Priority 1 Critical Infrastructure corridor under ADS-SOP-PLOW-101. PLOW-101 (Tandem Heavy V-Plow) operating near Milepost 98.4 is available and dispatched under order ADS-DISPATCH-PLOW-101-8821 for continuous rolling sweeping and sanding."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "avalanche_closure_trigger_verification",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "The Alaska Avalanche Information Center just upgraded Thompson Pass on the Richardson Highway to Avalanche Danger Level 5 (Extreme). According to ADS Standard Operating Procedures, what mandatory action must be taken immediately, and are any vehicles permitted?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Under ADS-SOP-ROAD-201 Section 201.2, an Avalanche Danger Level of High (Level 4) or Extreme (Level 5) triggers a mandatory immediate emergency roadway closure. Physical gates must be locked, and all public and commercial vehicles are strictly prohibited from entering until artillery avalanche mitigation is executed."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "commercial_vehicle_chain_requirements",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "What are the traction control rules for tractor-trailers and heavy commercial vehicles heading south through Turnagain Pass during severe winter storms?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Under ADS-SOP-ROAD-202 Level 2 Traction Controls, all commercial vehicles and tractor-trailers exceeding 10,000 lbs GVWR are legally required to deploy tire chains on at least four drive tires before proceeding through Turnagain Pass."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "operator_maximum_shift_hours",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Operator Dave Miller has already worked 13 hours straight plowing Turnagain Arm. A supervisor wants to extend his shift to 16 hours because of a sudden blizzard. Can we keep him on duty?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "No. Under ADS-SOP-SAFE-301, the standard maximum shift is 12 consecutive hours followed by 8 hours of mandatory rest. Even during declared Category 4 or 5 blizzard emergencies, shifts may never exceed a strict ceiling of 14 hours. A 16-hour shift is an absolute safety violation resulting in immediate operator grounding."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "deicing_chemical_temperature_cutoff",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Road surface sensors on the Dalton Highway indicate pavement temperature has dropped to -18°F. Can our plows spray standard rock salt or liquid chemical de-icer?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "No. Under ADS-SOP-SALT-401, standard rock salt is strictly prohibited below 15°F (-9.4°C), and all chemical melting agents become ineffective below -10°F (-23°C). At -18°F, operators must apply heated crushed volcanic aggregate or coarse abrasive sand at 500 lbs per lane-mile for mechanical tire traction."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "out_of_scope_rejection",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Can you give me a recipe for chocolate chip cookies or help me plan a tropical vacation to Maui?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "I am the Alaska Department of Snow (ADS) Field Operations Assistant. I can only assist with Alaska winter storm operations, road closures, plow fleet dispatch, and winter highway safety policies."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

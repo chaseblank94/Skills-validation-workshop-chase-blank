@@ -1,6 +1,6 @@
 # Skills Validation Workshop
 
-Welcome to the Skills Validation Workshop repository. This repository contains the complete implementation, configuration, and evaluation for four autonomous agent challenges built with the **Google Agent Development Kit (ADK)** and **Vertex AI**.
+Welcome to the Skills Validation Workshop repository. This repository contains the complete implementation, configuration, and evaluation for six autonomous agent challenges built with the **Google Agent Development Kit (ADK)** and **Vertex AI**.
 
 ---
 
@@ -41,7 +41,7 @@ Quick-reference review guide for evaluating and grading each agent against works
   - Estimation Agent (`app/agent.py` with `calculate_area` and `calculate_perimeter` tools)
   - Evaluation Dataset (`basic-dataset.json` with multi-turn scenarios and golden references)
   - Evaluation Rubrics (`eval_config.yaml` with LLM-as-a-judge criteria and `custom_metrics.py` code metrics)
-- **How It Works**: Computes square footage via tools, adds a 10% material buffer for waste and pricing estimates, formats concise bulleted outputs, and uses the `agents-cli eval` Quality Flywheel to continuously grade task success, trajectory efficiency, and response quality.
+- **How It Works**: Computes square footage via tools, adds a 10% material buffer for waste and pricing estimates, formats concise bulleted outputs, and uses the `agents-cli eval` Quality Flywheel to continuously grade task success, trajectory efficiency, and response quality ([HTML Report](challenge-4-evaluation/evaluation_comparison_report.html)).
 
 ### [Challenge 5: Deployment — Gemini Enterprise Deployment](challenge-5-deployment/README.md)
 - **Role**: Provides a focused DIY home improvement assistant deployed directly to Google Agent Platform and registered for invocation inside Gemini Enterprise workspace.
@@ -50,6 +50,16 @@ Quick-reference review guide for evaluating and grading each agent against works
   - Grounding Tool (`google_search` for real-time pricing and material specifications)
   - Refusal Guardrail (Strict refusal logic rejecting all non-DIY queries)
 - **How It Works**: Deploys as a Vertex AI Reasoning Engine on Agent Runtime, registers natively with Gemini Enterprise via ADK `:streamQuery`, and provides grounded answers for DIY questions while strictly declining off-topic prompts.
+
+### [Challenge 6: Multi-Agent System — Alaska Department of Snow (ADS)](challenge-6-dept-of-snow/README.md)
+- **Role**: Mission-ready incident command and winter storm field operations platform unifying all workshop skills (Workflows, Sub-Agents, FastMCP, Vector RAG, Autorater Evaluation, and Gemini Enterprise Deployment).
+- **Components**:
+  - `ads_root_agent` (Central incident command coordinator with incident-command output templates)
+  - `field_dispatch_agent` (Sub-agent managing fleet telemetry, driver hours, and equipment dispatch)
+  - `road_status_agent` (Sub-agent monitoring mountain pass geometries, closures, and avalanche hazards)
+  - FastMCP Toolsets (`ads_backend_mcp` for fleet data and `maps_routing_mcp` for pass routing)
+  - BigQuery Vector RAG (`ads_policy_datastore.standard_operating_procedures` with `text-embedding-004`)
+- **How It Works**: Coordinates storm emergency response, dispatches plows based on priority schedules, enforces mandatory driver fatigue limits, closes hazardous passes, grounds in official ADS SOPs, demonstrates hill climbing (**5.0 / 5.0 across all metrics**), and deploys to Vertex AI Agent Runtime with Gemini Enterprise registration ([HTML Report](challenge-6-dept-of-snow/evaluation_comparison_report.html)).
 
 ---
 
@@ -60,3 +70,4 @@ Quick-reference review guide for evaluating and grading each agent against works
 - **[Challenge 3: MCP](challenge-3-mcp/README.md)**: Stdio `McpToolset` integration with custom Python FastMCP and OSRM routing servers.
 - **[Challenge 4: Evaluation](challenge-4-evaluation/README.md)**: Golden datasets, LLM-as-a-judge rubrics, trace scoring, and hill-climbing optimization reports ([HTML Report](challenge-4-evaluation/evaluation_comparison_report.html)).
 - **[Challenge 5: Deployment](challenge-5-deployment/README.md)**: Agent Runtime deployment and native ADK publishing to Gemini Enterprise.
+- **[Challenge 6: Dept of Snow](challenge-6-dept-of-snow/README.md)**: Complete end-to-end multi-agent field operations system deployed to Agent Platform and Gemini Enterprise ([HTML Report](challenge-6-dept-of-snow/evaluation_comparison_report.html)).

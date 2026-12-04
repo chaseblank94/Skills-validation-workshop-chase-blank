@@ -1,0 +1,13 @@
+agents_cli_version: 1.8.0
+name: challenge-6-dept-of-snow
+framework: google-adk
+agent_directory: app
+entrypoint: agent.py
+entrypoint_object: app
+deployment_target: agent_runtime
+environment:
+  GOOGLE_CLOUD_PROJECT: qwiklabs-gcp-04-92c1cbe8bfbb
+  GOOGLE_CLOUD_LOCATION: us-central1
+  MODEL: gemini-2.5-flash
+  BIGQUERY_DATASET: ads_policy_datastore
+  BIGQUERY_TABLE: standard_operating_procedures

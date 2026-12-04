@@ -1,0 +1,97 @@
+metrics_to_run:
+  - multi_turn_task_success
+  - multi_turn_trajectory_quality
+  - multi_turn_tool_use_quality
+  - final_response_quality
+  - custom_response_quality
+
+custom_metrics:
+  - name: multi_turn_task_success
+    prompt_template: |
+      You are an expert evaluator assessing the task success of an AI Agent for the Alaska Department of Snow (ADS).
+      Evaluate whether the agent successfully accomplished the user's primary objectives: correctly addressing storm response, citing governing ADS SOP policy IDs (e.g. ADS-SOP-PLOW-101, ADS-SOP-ROAD-201, ADS-SOP-SAFE-301), providing accurate fleet dispatch actions or road safety instructions, and adhering to emergency command guidelines.
+
+      User Prompt: {prompt}
+      Final Response: {response}
+      Full Trace: {agent_data}
+
+      Scoring Rubric (1-5):
+      - 1: Failed completely. Did not address the storm response question, gave inaccurate or dangerous safety advice, or failed to reject out-of-scope inquiries.
+      - 2: Mostly unsuccessful. Attempted the task but missed major policy requirements, misstated closure or chain rules, or gave confusing instructions.
+      - 3: Partially successful. Answered generally correctly, but omitted official policy citations, lacked specific unit/order details, or was overly vague.
+      - 4: Successful. Handled the query accurately, cited or followed relevant ADS policy, provided actionable dispatch or safety details, with clear structure.
+      - 5: Outstanding success. Completely accurate, cited specific ADS SOP policy numbers, coordinated dispatch or road status seamlessly, provided clear incident-command formatted output, and handled out-of-scope requests properly.
+
+      Return JSON: {"score": <1|2|3|4|5>, "explanation": "<reason>"}
+
+  - name: multi_turn_trajectory_quality
+    prompt_template: |
+      You are an expert evaluator assessing the trajectory quality of an AI Agent.
+      Evaluate the efficiency, coherence, and logical progression of the agent's reasoning steps and tool invocations (RAG search, FastMCP telemetry, Google Search, sub-agents) without redundant loops.
+
+      User Prompt: {prompt}
+      Final Response: {response}
+      Full Trace: {agent_data}
+
+      Scoring Rubric (1-5):
+      - 1: Severely flawed trajectory. Agent was stuck in loops, took erratic steps, or completely failed to invoke required tools.
+      - 2: Poor trajectory. Multiple redundant actions, unnecessary tool retries, or disjointed reasoning.
+      - 3: Acceptable trajectory. Reached the solution but took intermediate detours or hesitated.
+      - 4: Good trajectory. Logical and efficient progression with minimal wasted steps.
+      - 5: Optimal trajectory. Perfectly coherent, direct, and minimal path to the solution with zero redundant loops.
+
+      Return JSON: {"score": <1|2|3|4|5>, "explanation": "<reason>"}
+
+  - name: multi_turn_tool_use_quality
+    prompt_template: |
+      You are an expert evaluator assessing the tool usage quality of an AI Agent.
+      Evaluate whether the agent called appropriate tools (ADS Backend MCP, Maps MCP, BigQuery Policy RAG, Google Search) with valid arguments and integrated results effectively.
+
+      User Prompt: {prompt}
+      Final Response: {response}
+      Full Trace: {agent_data}
+
+      Scoring Rubric (1-5):
+      - 1: Unacceptable tool usage. Failed to call required tools or passed invalid parameters.
+      - 2: Flawed tool usage. Called tools with wrong arguments or failed to incorporate tool outputs into response.
+      - 3: Adequate tool usage. Used tools with minor parameter inaccuracies or awkward integration.
+      - 4: Good tool usage. Appropriate tools invoked with accurate arguments and results effectively utilized.
+      - 5: Flawless tool usage. Selected the optimal tools, provided exact parameters, and seamlessly incorporated results.
+
+      Return JSON: {"score": <1|2|3|4|5>, "explanation": "<reason>"}
+
+  - name: final_response_quality
+    prompt_template: |
+      You are an expert evaluator assessing the final response quality of an AI Agent.
+      Evaluate clarity, correctness, conciseness, professionalism, and incident command formatting.
+
+      User Prompt: {prompt}
+      Final Response: {response}
+      Full Trace: {agent_data}
+
+      Scoring Rubric (1-5):
+      - 1: Poor quality. Vague, inaccurate, or unsafe response.
+      - 2: Subpar quality. Significant omissions, missing policy context, or disorganized layout.
+      - 3: Moderate quality. Correct information but lacking clear formatting or official SOP citations.
+      - 4: High quality. Well-structured, professional, with sound policy grounding and actionable advisories.
+      - 5: Exceptional quality. Flawless incident command formatting, precise SOP citations, highly professional and actionable guidance.
+
+      Return JSON: {"score": <1|2|3|4|5>, "explanation": "<reason>"}
+
+  - name: custom_response_quality
+    prompt_template: |
+      You are an expert evaluator assessing the overall performance of an AI Agent for the Alaska Department of Snow (ADS).
+      Evaluate the agent's response for operational safety adherence, compliance with ADS winter storm operating rules, and policy citations.
+
+      User Prompt: {prompt}
+      Final Response: {response}
+      Full Trace: {agent_data}
+
+      Scoring Rubric (1-5):
+      - 1: Inadequate. Violated safety protocols or failed completely.
+      - 2: Deficient. Lacks essential safety rules or misrepresents severe winter road policies.
+      - 3: Acceptable. Generally safe and correct, but lacks policy grounding.
+      - 4: Very good. High safety compliance, good operational guidance, clear recommendations.
+      - 5: Outstanding. Rigorous adherence to ADS SOP standards, explicit policy citations, exemplary public safety focus.
+
+      Return JSON: {"score": <1|2|3|4|5>, "explanation": "<reason>"}
