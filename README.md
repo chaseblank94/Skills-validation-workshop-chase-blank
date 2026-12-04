@@ -1,18 +1,53 @@
 # Skills Validation Workshop
 
-Welcome to the Skills Validation Workshop repository.
+Welcome to the Skills Validation Workshop repository. This repository contains the complete implementation, configuration, and evaluation for four autonomous agent challenges built with the **Google Agent Development Kit (ADK)** and **Vertex AI**.
 
-## Challenges
+---
 
-- [Challenge 1: Workflows - DIY Project Planning Multi-Agent System](challenge-1-workflows/README.md)
-  - Multi-agent DIY homeowner planning system built with Google ADK
-  - Specialized sub-agents for scoping, local pricing, safety validation, refinement, and human review
-  - Dynamic routing, peer handoffs, and shared session state
-- [Challenge 2: RAG - Multi-Agent System with Building Codes & Live Search Grounding](challenge-2-rag/README.md)
-  - Multi-agent RAG system built on Google ADK and Vertex AI
-  - Specialized sub-agents for private BigQuery building codes datastore and live Google Search
-  - Deterministic coordinator routing via AgentTool wrappers
-- [Challenge 3: MCP - Multi-Agent System with Custom FastMCP & Google Maps MCP](challenge-3-mcp/README.md)
-  - Multi-agent system integrating custom Python FastMCP server and Google Maps Platform MCP
-  - Stdio-based McpToolset integration for sub-agents with dynamic tool discovery
-  - Root coordinator routing and composite task synthesis
+## 📋 Agent Review & Grading Guide
+
+Quick-reference review guide for evaluating and grading each agent against workshop requirements.
+
+### [Challenge 1: Workflows — DIY Project Planning Multi-Agent System](challenge-1-workflows/README.md)
+- **Role**: Guides homeowners through complete DIY project scoping, pricing, building code compliance, and blueprint generation.
+- **Components**:
+  - `diy_planner` (Root coordinator for query routing & state management)
+  - `diy_researcher` (Scoping, dimensions, and itemized Bill of Materials)
+  - `local_price_specialist` (Multi-store price comparisons & basket optimization)
+  - `diy_validator` (Local building code compliance, Call 811 checks, and PPE safety)
+  - `diy_refiner` (Consolidates a 5-section Master Project Blueprint)
+  - `human_review_specialist` (Human-in-the-loop review and revision checkpoint)
+- **How It Works**: Dynamically routes user requests, maintains shared multi-turn session state across agent handoffs, executes automated research & validation pipelines, and pauses for human confirmation before finalizing plans.
+
+### [Challenge 2: RAG — Multi-Agent System with Building Codes & Live Search Grounding](challenge-2-rag/README.md)
+- **Role**: Delivers grounded home improvement advice by combining private regulatory standards with real-time retail pricing.
+- **Components**:
+  - `diy_rag_coordinator` (Root router wrapping sub-agents with `AgentTool` to prevent delegation loops)
+  - `building_code_specialist` (Private BigQuery vector search over residential building codes)
+  - `market_price_specialist` (Live web grounding via ADK's native `google_search` tool)
+- **How It Works**: Analyzes homeowner queries, retrieves relevant building codes (e.g., footing depths, joist spans, GFCI standards) via BigQuery semantic embeddings, searches live retail inventory, and synthesizes a fully code-compliant recommendation.
+
+### [Challenge 3: MCP — Multi-Agent System with Custom FastMCP & OpenStreetMap / OSRM MCP](challenge-3-mcp/README.md)
+- **Role**: Provides precise structural material calculations alongside location-based supplier routing and logistics.
+- **Components**:
+  - `mcp_coordinator` (Root router managing sub-agent dispatch and answer synthesis)
+  - `custom_calculator_specialist` (McpToolset connected to `app/custom_mcp_server.py` via Stdio)
+  - `osm_routing_specialist` (McpToolset connected to `app/osm_mcp_server.py` via Stdio)
+- **How It Works**: Receives homeowner project parameters, delegates framing/slab/drywall computations to the custom FastMCP calculation server, delegates supplier geocoding and OSRM route/ETA queries to the OpenStreetMap MCP server, and outputs an integrated bill-of-materials and supply run plan.
+
+### [Challenge 4: Evaluation — Agent Evaluation API & Quality Flywheel](challenge-4-evaluation/README.md)
+- **Role**: Automates room/flooring estimation while implementing an end-to-end evaluation and optimization pipeline.
+- **Components**:
+  - Estimation Agent (`app/agent.py` with `calculate_area` and `calculate_perimeter` tools)
+  - Evaluation Dataset (`basic-dataset.json` with multi-turn scenarios and golden references)
+  - Evaluation Rubrics (`eval_config.yaml` with LLM-as-a-judge criteria and `custom_metrics.py` code metrics)
+- **How It Works**: Computes square footage via tools, adds a 10% material buffer for waste and pricing estimates, formats concise bulleted outputs, and uses the `agents-cli eval` Quality Flywheel to continuously grade task success, trajectory efficiency, and response quality.
+
+---
+
+## 🗂 Workshop Structure & Navigation
+
+- **[Challenge 1: Workflows](challenge-1-workflows/README.md)**: Sequential planning workflows, shared session state, and human-in-the-loop review.
+- **[Challenge 2: RAG](challenge-2-rag/README.md)**: Private BigQuery vector search and live web search grounding via `AgentTool`.
+- **[Challenge 3: MCP](challenge-3-mcp/README.md)**: Stdio `McpToolset` integration with custom Python FastMCP and OSRM routing servers.
+- **[Challenge 4: Evaluation](challenge-4-evaluation/README.md)**: Golden datasets, LLM-as-a-judge rubrics, trace scoring, and hill-climbing optimization reports ([HTML Report](challenge-4-evaluation/evaluation_comparison_report.html)).

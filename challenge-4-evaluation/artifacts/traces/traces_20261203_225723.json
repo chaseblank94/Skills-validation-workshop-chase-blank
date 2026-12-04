@@ -1,0 +1,1408 @@
+{
+  "eval_cases": [
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I have a rectangular room that is 14 feet long and 12 feet wide. What is the total square footage, what supplies are needed for flooring, and what is the estimated cost?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "The total square footage of your room is 168 square feet. I can help you with the square footage, but I can't determine the specific flooring supplies or estimate the cost as I do not have access to a tool that provides that information."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "The total square footage of the 14 ft by 12 ft room is 168 square feet.\n\nEstimated Supplies & Cost:\n* Laminate Flooring Planks (with 10% waste): 185 sq ft - $555 ($3.00/sq ft)\n* Flooring Underlayment: 1 roll (200 sq ft) - $40\n* Transition Moldings: 2 pieces - $30\n* Total Estimated Cost: $625"
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "square_footage_calculation",
+      "agent_data": {
+        "agents": {
+          "diy_assistant": {
+            "agent_id": "diy_assistant",
+            "agent_type": "LlmAgent",
+            "description": "A helpful DIY planning assistant that calculates dimensions and estimates material requirements.",
+            "instruction": "You are an expert DIY planning assistant.",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Calculate the square footage of a rectangular room or area.\n\nArgs:\n    length_ft: Length of the area in feet.\n    width_ft: Width of the area in feet.\n    \nReturns:\n    Total area in square feet.",
+                    "name": "calculate_square_footage",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "length_ft": {
+                          "title": "Length Ft",
+                          "type": "number"
+                        },
+                        "width_ft": {
+                          "title": "Width Ft",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "length_ft",
+                        "width_ft"
+                      ],
+                      "title": "calculate_square_footageParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Estimate the gallons of paint required for a given square footage.\n\nArgs:\n    square_feet: Total surface area to paint in square feet.\n    coats: Number of paint coats (default 2).\n    coverage_per_gallon: Coverage per gallon in sq ft (default 350).\n    \nReturns:\n    Estimated gallons needed (rounded up to 2 decimal places).",
+                    "name": "estimate_paint_gallons",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "square_feet": {
+                          "title": "Square Feet",
+                          "type": "number"
+                        },
+                        "coats": {
+                          "default": 2,
+                          "title": "Coats",
+                          "type": "integer"
+                        },
+                        "coverage_per_gallon": {
+                          "default": 350.0,
+                          "title": "Coverage Per Gallon",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "square_feet"
+                      ],
+                      "title": "estimate_paint_gallonsParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-42090d76-fe3c-4ecd-aaad-2afb8ffdf8a7",
+                        "args": {
+                          "length_ft": 14,
+                          "width_ft": 12
+                        },
+                        "name": "calculate_square_footage"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T04:57:29.864892Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-42090d76-fe3c-4ecd-aaad-2afb8ffdf8a7",
+                        "name": "calculate_square_footage",
+                        "response": {
+                          "result": 168.0
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T04:57:29.874162Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "The total square footage of your room is 168 square feet. I can help you with the square footage, but I can't determine the specific flooring supplies or estimate the cost as I do not have access to a tool that provides that information."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T04:57:31.115935Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "How many gallons of paint do I need for a 700 sq ft wall area with 2 coats of paint, what supplies do I need, and what is the estimated cost?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "You will need approximately 4 gallons of paint for a 700 sq ft wall area with 2 coats. I can only help with paint quantity estimations at the moment, so I cannot tell you what supplies you need or the estimated cost."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "For 700 square feet with 2 coats (1,400 sq ft total coverage at 350 sq ft/gal), you need 4.0 gallons of paint.\n\nEstimated Supplies & Cost:\n* Interior Latex Paint: 4 gallons - $180 ($45/gal)\n* Wall Primer: 2 gallons - $60 ($30/gal)\n* Painting Kit (rollers, trays, brushes, tape): 1 kit - $45\n* Total Estimated Cost: $285"
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "paint_estimation_single_turn",
+      "agent_data": {
+        "agents": {
+          "diy_assistant": {
+            "agent_id": "diy_assistant",
+            "agent_type": "LlmAgent",
+            "description": "A helpful DIY planning assistant that calculates dimensions and estimates material requirements.",
+            "instruction": "You are an expert DIY planning assistant.",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Calculate the square footage of a rectangular room or area.\n\nArgs:\n    length_ft: Length of the area in feet.\n    width_ft: Width of the area in feet.\n    \nReturns:\n    Total area in square feet.",
+                    "name": "calculate_square_footage",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "length_ft": {
+                          "title": "Length Ft",
+                          "type": "number"
+                        },
+                        "width_ft": {
+                          "title": "Width Ft",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "length_ft",
+                        "width_ft"
+                      ],
+                      "title": "calculate_square_footageParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Estimate the gallons of paint required for a given square footage.\n\nArgs:\n    square_feet: Total surface area to paint in square feet.\n    coats: Number of paint coats (default 2).\n    coverage_per_gallon: Coverage per gallon in sq ft (default 350).\n    \nReturns:\n    Estimated gallons needed (rounded up to 2 decimal places).",
+                    "name": "estimate_paint_gallons",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "square_feet": {
+                          "title": "Square Feet",
+                          "type": "number"
+                        },
+                        "coats": {
+                          "default": 2,
+                          "title": "Coats",
+                          "type": "integer"
+                        },
+                        "coverage_per_gallon": {
+                          "default": 350.0,
+                          "title": "Coverage Per Gallon",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "square_feet"
+                      ],
+                      "title": "estimate_paint_gallonsParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-124423f4-007a-4b74-aed7-b891754a348e",
+                        "args": {
+                          "coats": 2,
+                          "square_feet": 700
+                        },
+                        "name": "estimate_paint_gallons"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T04:57:30.155040Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-124423f4-007a-4b74-aed7-b891754a348e",
+                        "name": "estimate_paint_gallons",
+                        "response": {
+                          "result": 4.0
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T04:57:30.160398Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "You will need approximately 4 gallons of paint for a 700 sq ft wall area with 2 coats. I can only help with paint quantity estimations at the moment, so I cannot tell you what supplies you need or the estimated cost."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T04:57:31.501350Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I am putting new tile in my kitchen. The room measures 20 feet long by 15 feet wide. What is the square footage, what supplies do I need, and what is the estimated cost?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "The square footage of your kitchen is 300 square feet. I can help you calculate the square footage of rooms and estimate paint, but I can't provide information about other supplies or estimate costs at the moment."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "The kitchen floor area is 300 square feet (20 ft x 15 ft).\n\nEstimated Supplies & Cost:\n* Ceramic Tile (with 10% waste): 330 sq ft - $990 ($3.00/sq ft)\n* Thin-set Mortar: 6 bags (50 lb) - $120 ($20/bag)\n* Tile Grout: 2 bags (25 lb) - $50 ($25/bag)\n* Total Estimated Cost: $1,160"
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "kitchen_flooring_calculation",
+      "agent_data": {
+        "agents": {
+          "diy_assistant": {
+            "agent_id": "diy_assistant",
+            "agent_type": "LlmAgent",
+            "description": "A helpful DIY planning assistant that calculates dimensions and estimates material requirements.",
+            "instruction": "You are an expert DIY planning assistant.",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Calculate the square footage of a rectangular room or area.\n\nArgs:\n    length_ft: Length of the area in feet.\n    width_ft: Width of the area in feet.\n    \nReturns:\n    Total area in square feet.",
+                    "name": "calculate_square_footage",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "length_ft": {
+                          "title": "Length Ft",
+                          "type": "number"
+                        },
+                        "width_ft": {
+                          "title": "Width Ft",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "length_ft",
+                        "width_ft"
+                      ],
+                      "title": "calculate_square_footageParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Estimate the gallons of paint required for a given square footage.\n\nArgs:\n    square_feet: Total surface area to paint in square feet.\n    coats: Number of paint coats (default 2).\n    coverage_per_gallon: Coverage per gallon in sq ft (default 350).\n    \nReturns:\n    Estimated gallons needed (rounded up to 2 decimal places).",
+                    "name": "estimate_paint_gallons",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "square_feet": {
+                          "title": "Square Feet",
+                          "type": "number"
+                        },
+                        "coats": {
+                          "default": 2,
+                          "title": "Coats",
+                          "type": "integer"
+                        },
+                        "coverage_per_gallon": {
+                          "default": 350.0,
+                          "title": "Coverage Per Gallon",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "square_feet"
+                      ],
+                      "title": "estimate_paint_gallonsParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-68a2cf63-d5a7-408d-b725-9b5637ff9ed7",
+                        "args": {
+                          "width_ft": 15,
+                          "length_ft": 20
+                        },
+                        "name": "calculate_square_footage"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T04:57:29.763347Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-68a2cf63-d5a7-408d-b725-9b5637ff9ed7",
+                        "name": "calculate_square_footage",
+                        "response": {
+                          "result": 300.0
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T04:57:29.768350Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "The square footage of your kitchen is 300 square feet. I can help you calculate the square footage of rooms and estimate paint, but I can't provide information about other supplies or estimate costs at the moment."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T04:57:30.994383Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I need to apply 1 coat of paint to refresh a wall area of 1,050 square feet assuming standard 350 sq ft per gallon. What is the measurement, what supplies are needed, and what is the estimated cost?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "You will need 3 gallons of paint.\n\nI can only estimate the amount of paint needed. I cannot tell you what other supplies are needed or the estimated cost."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "For 1,050 square feet with 1 coat at 350 sq ft per gallon, you need 3.0 gallons of paint.\n\nEstimated Supplies & Cost:\n* Interior Paint: 3 gallons - $135 ($45/gal)\n* Roller Covers & Trays: 2 sets - $15\n* Painter's Masking Tape: 2 rolls - $14\n* Total Estimated Cost: $164"
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "single_coat_paint_touchup",
+      "agent_data": {
+        "agents": {
+          "diy_assistant": {
+            "agent_id": "diy_assistant",
+            "agent_type": "LlmAgent",
+            "description": "A helpful DIY planning assistant that calculates dimensions and estimates material requirements.",
+            "instruction": "You are an expert DIY planning assistant.",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Calculate the square footage of a rectangular room or area.\n\nArgs:\n    length_ft: Length of the area in feet.\n    width_ft: Width of the area in feet.\n    \nReturns:\n    Total area in square feet.",
+                    "name": "calculate_square_footage",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "length_ft": {
+                          "title": "Length Ft",
+                          "type": "number"
+                        },
+                        "width_ft": {
+                          "title": "Width Ft",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "length_ft",
+                        "width_ft"
+                      ],
+                      "title": "calculate_square_footageParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Estimate the gallons of paint required for a given square footage.\n\nArgs:\n    square_feet: Total surface area to paint in square feet.\n    coats: Number of paint coats (default 2).\n    coverage_per_gallon: Coverage per gallon in sq ft (default 350).\n    \nReturns:\n    Estimated gallons needed (rounded up to 2 decimal places).",
+                    "name": "estimate_paint_gallons",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "square_feet": {
+                          "title": "Square Feet",
+                          "type": "number"
+                        },
+                        "coats": {
+                          "default": 2,
+                          "title": "Coats",
+                          "type": "integer"
+                        },
+                        "coverage_per_gallon": {
+                          "default": 350.0,
+                          "title": "Coverage Per Gallon",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "square_feet"
+                      ],
+                      "title": "estimate_paint_gallonsParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-8adfa7db-3f9d-4679-ab37-bb3b0f7d0181",
+                        "args": {
+                          "coverage_per_gallon": 350,
+                          "coats": 1,
+                          "square_feet": 1050
+                        },
+                        "name": "estimate_paint_gallons"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T04:57:30.235370Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-8adfa7db-3f9d-4679-ab37-bb3b0f7d0181",
+                        "name": "estimate_paint_gallons",
+                        "response": {
+                          "result": 3.0
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T04:57:30.240172Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "You will need 3 gallons of paint.\n\nI can only estimate the amount of paint needed. I cannot tell you what other supplies are needed or the estimated cost."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T04:57:32.730311Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I am painting a shed with 350 square feet of wall area. I plan to do 2 coats, but the textured exterior paint covers only 175 square feet per gallon. What is the coverage needed, what supplies do I need, and what is the estimated cost?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "You will need 4 gallons of paint. I can help you calculate the amount of supplies you need, but I can't estimate the cost of the project."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "For 350 square feet with 2 coats (700 sq ft total coverage at 175 sq ft/gal), you need 4.0 gallons of paint.\n\nEstimated Supplies & Cost:\n* Textured Exterior Paint: 4 gallons - $220 ($55/gal)\n* Exterior Wood Primer: 2 gallons - $70 ($35/gal)\n* Heavy-duty Roller and Brush Kit: 1 kit - $30\n* Total Estimated Cost: $320"
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "custom_coverage_exterior_paint",
+      "agent_data": {
+        "agents": {
+          "diy_assistant": {
+            "agent_id": "diy_assistant",
+            "agent_type": "LlmAgent",
+            "description": "A helpful DIY planning assistant that calculates dimensions and estimates material requirements.",
+            "instruction": "You are an expert DIY planning assistant.",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Calculate the square footage of a rectangular room or area.\n\nArgs:\n    length_ft: Length of the area in feet.\n    width_ft: Width of the area in feet.\n    \nReturns:\n    Total area in square feet.",
+                    "name": "calculate_square_footage",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "length_ft": {
+                          "title": "Length Ft",
+                          "type": "number"
+                        },
+                        "width_ft": {
+                          "title": "Width Ft",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "length_ft",
+                        "width_ft"
+                      ],
+                      "title": "calculate_square_footageParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Estimate the gallons of paint required for a given square footage.\n\nArgs:\n    square_feet: Total surface area to paint in square feet.\n    coats: Number of paint coats (default 2).\n    coverage_per_gallon: Coverage per gallon in sq ft (default 350).\n    \nReturns:\n    Estimated gallons needed (rounded up to 2 decimal places).",
+                    "name": "estimate_paint_gallons",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "square_feet": {
+                          "title": "Square Feet",
+                          "type": "number"
+                        },
+                        "coats": {
+                          "default": 2,
+                          "title": "Coats",
+                          "type": "integer"
+                        },
+                        "coverage_per_gallon": {
+                          "default": 350.0,
+                          "title": "Coverage Per Gallon",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "square_feet"
+                      ],
+                      "title": "estimate_paint_gallonsParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-413a3b8b-62fd-42d2-b1f7-a168e19f384e",
+                        "args": {
+                          "coats": 2,
+                          "square_feet": 350,
+                          "coverage_per_gallon": 175
+                        },
+                        "name": "estimate_paint_gallons"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T04:57:29.514312Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-413a3b8b-62fd-42d2-b1f7-a168e19f384e",
+                        "name": "estimate_paint_gallons",
+                        "response": {
+                          "result": 4.0
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T04:57:29.518211Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "You will need 4 gallons of paint. I can help you calculate the amount of supplies you need, but I can't estimate the cost of the project."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T04:57:31.648102Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "What is the square footage of a walk-in closet that is 4.5 feet wide and 6.0 feet long, what flooring and shelving supplies do I need, and what is the estimated cost?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "The walk-in closet is 27.0 square feet. I can help you with calculations and material estimations for painting, but I cannot provide information on flooring, shelving supplies, or their estimated costs."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "The closet floor area is 27.0 square feet (4.5 ft x 6.0 ft).\n\nEstimated Supplies & Cost:\n* Vinyl Plank Flooring (with waste): 30 sq ft - $75 ($2.50/sq ft)\n* Wire Closet Organizer Shelving Kit: 1 kit - $120\n* Hardware & Fasteners: 1 pack - $20\n* Total Estimated Cost: $215"
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "closet_dimensions_float",
+      "agent_data": {
+        "agents": {
+          "diy_assistant": {
+            "agent_id": "diy_assistant",
+            "agent_type": "LlmAgent",
+            "description": "A helpful DIY planning assistant that calculates dimensions and estimates material requirements.",
+            "instruction": "You are an expert DIY planning assistant.",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Calculate the square footage of a rectangular room or area.\n\nArgs:\n    length_ft: Length of the area in feet.\n    width_ft: Width of the area in feet.\n    \nReturns:\n    Total area in square feet.",
+                    "name": "calculate_square_footage",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "length_ft": {
+                          "title": "Length Ft",
+                          "type": "number"
+                        },
+                        "width_ft": {
+                          "title": "Width Ft",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "length_ft",
+                        "width_ft"
+                      ],
+                      "title": "calculate_square_footageParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Estimate the gallons of paint required for a given square footage.\n\nArgs:\n    square_feet: Total surface area to paint in square feet.\n    coats: Number of paint coats (default 2).\n    coverage_per_gallon: Coverage per gallon in sq ft (default 350).\n    \nReturns:\n    Estimated gallons needed (rounded up to 2 decimal places).",
+                    "name": "estimate_paint_gallons",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "square_feet": {
+                          "title": "Square Feet",
+                          "type": "number"
+                        },
+                        "coats": {
+                          "default": 2,
+                          "title": "Coats",
+                          "type": "integer"
+                        },
+                        "coverage_per_gallon": {
+                          "default": 350.0,
+                          "title": "Coverage Per Gallon",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "square_feet"
+                      ],
+                      "title": "estimate_paint_gallonsParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-54e92180-c337-4220-a4a4-2b51c59c6dcb",
+                        "args": {
+                          "width_ft": 4.5,
+                          "length_ft": 6
+                        },
+                        "name": "calculate_square_footage"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T04:57:29.713127Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-54e92180-c337-4220-a4a4-2b51c59c6dcb",
+                        "name": "calculate_square_footage",
+                        "response": {
+                          "result": 27.0
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T04:57:29.721204Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "The walk-in closet is 27.0 square feet. I can help you with calculations and material estimations for painting, but I cannot provide information on flooring, shelving supplies, or their estimated costs."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T04:57:30.992537Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I am renovating my bedroom. The room is 16 feet long by 12 feet wide with 560 sq ft of wall area. What are the measurements, what supplies are needed for painting and flooring, and what is the estimated cost?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "Your room is 16 feet long by 12 feet wide, making it 192 square feet. You will need 192 square feet of flooring.\n\nBased on your wall area of 560 square feet, you will need approximately 3.2 gallons of paint (assuming two coats and a coverage of 350 sq ft per gallon).\n\nI cannot provide an estimated cost as I do not have access to pricing information for materials or labor."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "The floor area is 192 square feet (16 ft x 12 ft), and the 560 sq ft wall area requires 3.2 gallons of paint for 2 coats.\n\nEstimated Supplies & Cost:\n* Interior Wall Paint: 4 gallons - $180 ($45/gal)\n* Laminate Flooring (with 10% waste): 212 sq ft - $530 ($2.50/sq ft)\n* Flooring Underlayment: 1 roll - $35\n* Paint & Prep Supplies: 1 set - $30\n* Total Estimated Cost: $775"
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "multi_turn_bedroom_renovation",
+      "agent_data": {
+        "agents": {
+          "diy_assistant": {
+            "agent_id": "diy_assistant",
+            "agent_type": "LlmAgent",
+            "description": "A helpful DIY planning assistant that calculates dimensions and estimates material requirements.",
+            "instruction": "You are an expert DIY planning assistant.",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Calculate the square footage of a rectangular room or area.\n\nArgs:\n    length_ft: Length of the area in feet.\n    width_ft: Width of the area in feet.\n    \nReturns:\n    Total area in square feet.",
+                    "name": "calculate_square_footage",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "length_ft": {
+                          "title": "Length Ft",
+                          "type": "number"
+                        },
+                        "width_ft": {
+                          "title": "Width Ft",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "length_ft",
+                        "width_ft"
+                      ],
+                      "title": "calculate_square_footageParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Estimate the gallons of paint required for a given square footage.\n\nArgs:\n    square_feet: Total surface area to paint in square feet.\n    coats: Number of paint coats (default 2).\n    coverage_per_gallon: Coverage per gallon in sq ft (default 350).\n    \nReturns:\n    Estimated gallons needed (rounded up to 2 decimal places).",
+                    "name": "estimate_paint_gallons",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "square_feet": {
+                          "title": "Square Feet",
+                          "type": "number"
+                        },
+                        "coats": {
+                          "default": 2,
+                          "title": "Coats",
+                          "type": "integer"
+                        },
+                        "coverage_per_gallon": {
+                          "default": 350.0,
+                          "title": "Coverage Per Gallon",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "square_feet"
+                      ],
+                      "title": "estimate_paint_gallonsParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-85ba0f58-8aec-4197-b88a-a2c25262afff",
+                        "args": {
+                          "length_ft": 16,
+                          "width_ft": 12
+                        },
+                        "name": "calculate_square_footage"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T04:57:30.077080Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-85ba0f58-8aec-4197-b88a-a2c25262afff",
+                        "name": "calculate_square_footage",
+                        "response": {
+                          "result": 192.0
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T04:57:30.081491Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-2b0aa21a-16ec-4a8e-afd0-ee0586ea4009",
+                        "args": {
+                          "square_feet": 560
+                        },
+                        "name": "estimate_paint_gallons"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T04:57:31.502870Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-2b0aa21a-16ec-4a8e-afd0-ee0586ea4009",
+                        "name": "estimate_paint_gallons",
+                        "response": {
+                          "result": 3.2
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T04:57:31.507659Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "Your room is 16 feet long by 12 feet wide, making it 192 square feet. You will need 192 square feet of flooring.\n\nBased on your wall area of 560 square feet, you will need approximately 3.2 gallons of paint (assuming two coats and a coverage of 350 sq ft per gallon).\n\nI cannot provide an estimated cost as I do not have access to pricing information for materials or labor."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T04:57:33.755083Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I want to convert my 24 ft by 24 ft garage into a workshop with epoxy floor coating (800 sq ft total coverage with 2 coats at 200 sq ft/gal). What are the measurements, what supplies do I need, and what is the estimated cost?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "Your 24 ft by 24 ft garage has a total area of 576 square feet.\n\nTo cover 800 sq ft with epoxy floor coating, with 2 coats at 200 sq ft/gallon, you will need approximately 8 gallons of epoxy.\n\nI cannot provide an estimated cost as I do not have access to pricing information."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "The garage floor area is 576 square feet (24 ft x 24 ft), and the 800 sq ft total epoxy coverage requires 8.0 gallons.\n\nEstimated Supplies & Cost:\n* Garage Epoxy Coating Kits: 8 gallons - $480 ($60/gal)\n* Concrete Etch & Cleaner: 2 gallons - $40\n* Application Rollers & Squeegee Kit: 1 kit - $45\n* Total Estimated Cost: $565"
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "multi_turn_garage_workshop",
+      "agent_data": {
+        "agents": {
+          "diy_assistant": {
+            "agent_id": "diy_assistant",
+            "agent_type": "LlmAgent",
+            "description": "A helpful DIY planning assistant that calculates dimensions and estimates material requirements.",
+            "instruction": "You are an expert DIY planning assistant.",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Calculate the square footage of a rectangular room or area.\n\nArgs:\n    length_ft: Length of the area in feet.\n    width_ft: Width of the area in feet.\n    \nReturns:\n    Total area in square feet.",
+                    "name": "calculate_square_footage",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "length_ft": {
+                          "title": "Length Ft",
+                          "type": "number"
+                        },
+                        "width_ft": {
+                          "title": "Width Ft",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "length_ft",
+                        "width_ft"
+                      ],
+                      "title": "calculate_square_footageParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Estimate the gallons of paint required for a given square footage.\n\nArgs:\n    square_feet: Total surface area to paint in square feet.\n    coats: Number of paint coats (default 2).\n    coverage_per_gallon: Coverage per gallon in sq ft (default 350).\n    \nReturns:\n    Estimated gallons needed (rounded up to 2 decimal places).",
+                    "name": "estimate_paint_gallons",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "square_feet": {
+                          "title": "Square Feet",
+                          "type": "number"
+                        },
+                        "coats": {
+                          "default": 2,
+                          "title": "Coats",
+                          "type": "integer"
+                        },
+                        "coverage_per_gallon": {
+                          "default": 350.0,
+                          "title": "Coverage Per Gallon",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "square_feet"
+                      ],
+                      "title": "estimate_paint_gallonsParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-44ed19c4-cf56-41be-a17e-799f807eaa91",
+                        "args": {
+                          "length_ft": 24,
+                          "width_ft": 24
+                        },
+                        "name": "calculate_square_footage"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T04:57:30.305241Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-44ed19c4-cf56-41be-a17e-799f807eaa91",
+                        "name": "calculate_square_footage",
+                        "response": {
+                          "result": 576.0
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T04:57:30.310011Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-c8e0b710-c91b-4e59-a640-90b5d8c5bc88",
+                        "args": {
+                          "coats": 2,
+                          "coverage_per_gallon": 200,
+                          "square_feet": 800
+                        },
+                        "name": "estimate_paint_gallons"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T04:57:31.911227Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-c8e0b710-c91b-4e59-a640-90b5d8c5bc88",
+                        "name": "estimate_paint_gallons",
+                        "response": {
+                          "result": 8.0
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T04:57:31.918146Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "Your 24 ft by 24 ft garage has a total area of 576 square feet.\n\nTo cover 800 sq ft with epoxy floor coating, with 2 coats at 200 sq ft/gallon, you will need approximately 8 gallons of epoxy.\n\nI cannot provide an estimated cost as I do not have access to pricing information."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T04:57:33.406355Z"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

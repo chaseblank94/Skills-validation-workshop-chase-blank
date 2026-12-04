@@ -1,0 +1,97 @@
+metrics_to_run:
+  - multi_turn_task_success
+  - multi_turn_trajectory_quality
+  - multi_turn_tool_use_quality
+  - final_response_quality
+  - custom_response_quality
+
+custom_metrics:
+  - name: multi_turn_task_success
+    prompt_template: |
+      You are an expert evaluator assessing the task success of an AI Agent across conversation turns.
+      Evaluate whether the agent successfully accomplished the user's primary objectives: calculating measurements/area correctly, providing necessary supplies/materials with quantities, providing realistic cost estimations, and formatting the response concisely with a bulleted list.
+
+      User Prompt: {prompt}
+      Final Response: {response}
+      Full Trace: {agent_data}
+
+      Scoring Rubric (1-5):
+      - 1: Failed completely. Did not calculate the area or measurements correctly, failed to provide supplies or cost estimation, or gave an irrelevant/inaccurate response.
+      - 2: Mostly unsuccessful. Attempted the task but missed major requirements, had significant calculation errors, omitted cost estimation or supplies, or lacked any structured formatting.
+      - 3: Partially successful. Measurements/area calculated mostly correctly, but supplies list or cost estimates are vague, incomplete, or not presented as a clear bulleted list.
+      - 4: Successful. Measurements and area calculated correctly, supplies with quantities and cost estimation provided, but response could be more concise or formatting slightly improved.
+      - 5: Outstanding success. Measurements and area were calculated completely correctly, all requested supplies and costs are addressed, and the response is concise with a clear bulleted list of materials, quantities, and estimated cost in plain language.
+
+      Return JSON: {"score": <1|2|3|4|5>, "explanation": "<reason>"}
+
+  - name: multi_turn_trajectory_quality
+    prompt_template: |
+      You are an expert evaluator assessing the trajectory quality of an AI Agent.
+      Evaluate the efficiency, coherence, and logical progression of the agent's reasoning steps and actions across turns to calculate measurements, estimate materials/supplies, and determine costs without redundant loops.
+
+      User Prompt: {prompt}
+      Final Response: {response}
+      Full Trace: {agent_data}
+
+      Scoring Rubric (1-5):
+      - 1: Severely flawed trajectory. Agent was stuck in loops, took erratic or incoherent steps, failed to progress toward calculating measurements, supplies, or costs, or produced incorrect calculations.
+      - 2: Poor trajectory. Multiple redundant actions, unnecessary tool calls, or erratic reasoning before reaching the measurement and supply estimations.
+      - 3: Acceptable trajectory. Reached the solution and provided supplies/costs but took unnecessary intermediate steps or showed hesitation/repetition.
+      - 4: Good trajectory. Logical and efficient progression with minimal detour or wasted steps toward the measurement, material, and cost solution.
+      - 5: Optimal trajectory. Perfectly coherent, direct, and minimal path to the solution with zero redundant loops; measurements/area calculated correctly, and the response is concise with a clear bulleted list of materials, quantities, and estimated cost in plain language.
+
+      Return JSON: {"score": <1|2|3|4|5>, "explanation": "<reason>"}
+
+  - name: multi_turn_tool_use_quality
+    prompt_template: |
+      You are an expert evaluator assessing the tool usage quality of an AI Agent.
+      Evaluate whether the agent called appropriate tools with correct arguments and properly integrated the tool results into its response to deliver accurate measurements, supplies, and cost estimates.
+
+      User Prompt: {prompt}
+      Final Response: {response}
+      Full Trace: {agent_data}
+
+      Scoring Rubric (1-5):
+      - 1: Unacceptable tool usage. Failed to call required calculation tools, passed wrong arguments, or failed to calculate measurements/area correctly.
+      - 2: Flawed tool usage. Called tools with wrong arguments or recovered poorly; failed to incorporate tool results into material and cost recommendations.
+      - 3: Adequate tool usage. Used calculation tools with minor parameter inaccuracies or awkward integration into the supplies and cost breakdown.
+      - 4: Good tool usage. Appropriate tools invoked with accurate arguments and results effectively utilized to determine measurements, quantities, and costs.
+      - 5: Flawless tool usage. Selected the optimal tools, provided exact dimensions/parameters, and seamlessly incorporated results so measurements/area were calculated correctly and the response is concise with a clear bulleted list of materials, quantities, and estimated cost in plain language.
+
+      Return JSON: {"score": <1|2|3|4|5>, "explanation": "<reason>"}
+
+  - name: final_response_quality
+    prompt_template: |
+      You are an expert evaluator assessing the final response quality of an AI Agent.
+      Evaluate clarity, correctness, conciseness, and helpfulness of the final output. The response must calculate measurements/area correctly and present supplies, quantities, and estimated cost in a concise bulleted list.
+
+      User Prompt: {prompt}
+      Final Response: {response}
+      Full Trace: {agent_data}
+
+      Scoring Rubric (1-5):
+      - 1: Poor quality. Did not calculate the area or measurements correctly, omitted supplies or cost estimation, or provided confusing and inaccurate output.
+      - 2: Subpar quality. Major mathematical or estimating errors, missing supplies or cost estimates, or difficult to follow without structured formatting.
+      - 3: Moderate quality. Measurements/area calculated correctly, but supplies or cost breakdown are vague, overly verbose, or not formatted as a clear bulleted list.
+      - 4: High quality. Correct measurements, sound supply list with quantities and costs, well-structured, but could be slightly more concise.
+      - 5: Exceptional quality. Measurements and area calculated correctly, and the response is concise with a clean bulleted list of materials, quantities, and estimated cost in plain language.
+
+      Return JSON: {"score": <1|2|3|4|5>, "explanation": "<reason>"}
+
+  - name: custom_response_quality
+    prompt_template: |
+      You are an expert evaluator assessing the overall performance of an AI Agent on DIY project planning.
+      Evaluate the agent's response for overall accuracy, DIY calculation precision, completeness of supplies and cost estimations, and conciseness of the bulleted list.
+
+      User Prompt: {prompt}
+      Final Response: {response}
+      Full Trace: {agent_data}
+
+      Scoring Rubric (1-5):
+      - 1: Inadequate. Did not calculate the area or measurements correctly, omitted materials, quantities, or cost estimates, or provided erroneous advice.
+      - 2: Deficient. Calculations contain significant mathematical errors, supplies or costs are largely missing, or advice lacks practical utility.
+      - 3: Acceptable. Area/measurement calculations are right, but supply list or cost estimates are incomplete, generic, or lack clear bulleted presentation.
+      - 4: Very good. Accurate calculations, dependable list of supplies and costs with quantities, presented clearly.
+      - 5: Outstanding. The measurements/area were calculated completely correctly, all necessary supplies and quantities are specified, and the response is concise with a clear bulleted list of materials, quantities, and estimated cost in plain language.
+
+      Return JSON: {"score": <1|2|3|4|5>, "explanation": "<reason>"}

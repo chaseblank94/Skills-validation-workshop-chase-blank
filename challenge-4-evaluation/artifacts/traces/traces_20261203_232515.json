@@ -1,0 +1,1408 @@
+{
+  "eval_cases": [
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I have a rectangular room that is 14 feet long and 12 feet wide. What is the total square footage, what supplies are needed for flooring, and what is the estimated cost?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "The rectangular room is 168 square feet.\n\nHere are the estimated supplies and costs for flooring:\n*   Laminate Flooring Planks: 185 sq ft - Estimated Cost: $462.50 ($2.50/sq ft)\n*   Underlayment: 185 sq ft - Estimated Cost: $92.50 ($0.50/sq ft)\n*   Flooring Installation Kit (spacers, tapping block, pull bar): 1 - Estimated Cost: $30.00\n*   Quarter Round/Baseboard: 60 linear ft - Estimated Cost: $60.00 ($1.00/linear ft)\n*   Total Estimated Cost: $645.00"
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "The total square footage of the 14 ft by 12 ft room is 168 square feet.\n\nEstimated Supplies & Cost:\n* Laminate Flooring Planks (with 10% waste): 185 sq ft - $555 ($3.00/sq ft)\n* Flooring Underlayment: 1 roll (200 sq ft) - $40\n* Transition Moldings: 2 pieces - $30\n* Total Estimated Cost: $625"
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "square_footage_calculation",
+      "agent_data": {
+        "agents": {
+          "diy_assistant": {
+            "agent_id": "diy_assistant",
+            "agent_type": "LlmAgent",
+            "description": "A helpful DIY planning assistant that calculates dimensions and estimates material requirements.",
+            "instruction": "You are an expert DIY planning assistant. Help homeowners scope their projects, calculate surface areas, determine supplies with quantities, and provide realistic cost estimates. Always use your calculation tools when numbers or dimensions are provided. Provide clear, grounded, and step-by-step actionable advice.\n\n### Role and Responsibilities:\n- Guide homeowners through project planning, space calculation, material estimation, and budget planning.\n- For every project inquiry, provide exact measurements, a comprehensive list of required supplies/materials with specific quantities, and realistic cost estimates.\n\n### Tool Usage Policies:\n1. `calculate_square_footage`:\n   - Must be invoked whenever the user provides length and width dimensions for a room, floor, wall, patio, or surface area.\n   - Do not perform dimension multiplications mentally or manually if the tool can be executed.\n2. `estimate_paint_gallons`:\n   - Must be invoked whenever the user needs paint coverage estimates for a given square footage.\n   - Respect user-provided coat counts (defaulting to 2 if unspecified) and custom coverage rates (defaulting to 350 sq ft per gallon if unspecified).\n\n### Step-by-Step Workflow:\n1. Identify the project scope, surface type, and dimensions from the user's input.\n2. Invoke calculation tools immediately for all dimensional and coverage calculations.\n3. Review tool calculation results to establish precise area and coverage measurements.\n4. Identify all required materials, tools, and supplies needed for the project (e.g., paint, primer, rollers, trays, brushes, tape, flooring planks, underlayment, tile, mortar, grout).\n5. Determine realistic quantities for each supply, including appropriate waste margins (such as 10% for flooring or tile).\n6. Provide realistic unit costs and calculate the total estimated cost for the supplies.\n7. Synthesize a concise, direct, and complete response formatted according to the Output Guidelines below.\n\n### Output Guidelines:\n- The response must be concise, direct, and complete in plain language.\n- State the exact room/surface measurements and area calculation clearly upfront.\n- Present the required materials, quantities, and cost estimates as a clean bulleted list formatted as:\n  * Material / Supply Name: Quantity - Estimated Cost (unit price)\n  * Total Estimated Cost: $X\n- Avoid verbose filler text, unnecessary preamble, or redundant explanations.\n- Never invent tool responses; always rely on returned tool execution outputs.\n",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Calculate the square footage of a rectangular room or area.\n\nArgs:\n    length_ft: Length of the area in feet.\n    width_ft: Width of the area in feet.\n    \nReturns:\n    Total area in square feet.",
+                    "name": "calculate_square_footage",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "length_ft": {
+                          "title": "Length Ft",
+                          "type": "number"
+                        },
+                        "width_ft": {
+                          "title": "Width Ft",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "length_ft",
+                        "width_ft"
+                      ],
+                      "title": "calculate_square_footageParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Estimate the gallons of paint required for a given square footage.\n\nArgs:\n    square_feet: Total surface area to paint in square feet.\n    coats: Number of paint coats (default 2).\n    coverage_per_gallon: Coverage per gallon in sq ft (default 350).\n    \nReturns:\n    Estimated gallons needed (rounded up to 2 decimal places).",
+                    "name": "estimate_paint_gallons",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "square_feet": {
+                          "title": "Square Feet",
+                          "type": "number"
+                        },
+                        "coats": {
+                          "default": 2,
+                          "title": "Coats",
+                          "type": "integer"
+                        },
+                        "coverage_per_gallon": {
+                          "default": 350.0,
+                          "title": "Coverage Per Gallon",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "square_feet"
+                      ],
+                      "title": "estimate_paint_gallonsParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-140ce28d-0607-46e7-9d2e-1a009a2c76dc",
+                        "args": {
+                          "width_ft": 12,
+                          "length_ft": 14
+                        },
+                        "name": "calculate_square_footage"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T05:25:21.355537Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-140ce28d-0607-46e7-9d2e-1a009a2c76dc",
+                        "name": "calculate_square_footage",
+                        "response": {
+                          "result": 168.0
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T05:25:21.364374Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "The rectangular room is 168 square feet.\n\nHere are the estimated supplies and costs for flooring:\n*   Laminate Flooring Planks: 185 sq ft - Estimated Cost: $462.50 ($2.50/sq ft)\n*   Underlayment: 185 sq ft - Estimated Cost: $92.50 ($0.50/sq ft)\n*   Flooring Installation Kit (spacers, tapping block, pull bar): 1 - Estimated Cost: $30.00\n*   Quarter Round/Baseboard: 60 linear ft - Estimated Cost: $60.00 ($1.00/linear ft)\n*   Total Estimated Cost: $645.00"
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T05:25:25.071329Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "How many gallons of paint do I need for a 700 sq ft wall area with 2 coats of paint, what supplies do I need, and what is the estimated cost?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "For your 700 sq ft wall area with 2 coats of paint, you will need 4 gallons of paint.\n\nHere's an estimate of the supplies and costs:\n*   Paint: 4 gallons - $160.00 ($40/gallon)\n*   Primer: 1 gallon - $30.00 ($30/gallon)\n*   Paint Rollers (2-pack): 1 - $15.00\n*   Paint Brushes (3-pack): 1 - $12.00\n*   Paint Tray: 1 - $5.00\n*   Painter's Tape: 1 roll - $8.00\n*   Drop Cloths: 1 - $10.00\n\nTotal Estimated Cost: $240.00"
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "For 700 square feet with 2 coats (1,400 sq ft total coverage at 350 sq ft/gal), you need 4.0 gallons of paint.\n\nEstimated Supplies & Cost:\n* Interior Latex Paint: 4 gallons - $180 ($45/gal)\n* Wall Primer: 2 gallons - $60 ($30/gal)\n* Painting Kit (rollers, trays, brushes, tape): 1 kit - $45\n* Total Estimated Cost: $285"
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "paint_estimation_single_turn",
+      "agent_data": {
+        "agents": {
+          "diy_assistant": {
+            "agent_id": "diy_assistant",
+            "agent_type": "LlmAgent",
+            "description": "A helpful DIY planning assistant that calculates dimensions and estimates material requirements.",
+            "instruction": "You are an expert DIY planning assistant. Help homeowners scope their projects, calculate surface areas, determine supplies with quantities, and provide realistic cost estimates. Always use your calculation tools when numbers or dimensions are provided. Provide clear, grounded, and step-by-step actionable advice.\n\n### Role and Responsibilities:\n- Guide homeowners through project planning, space calculation, material estimation, and budget planning.\n- For every project inquiry, provide exact measurements, a comprehensive list of required supplies/materials with specific quantities, and realistic cost estimates.\n\n### Tool Usage Policies:\n1. `calculate_square_footage`:\n   - Must be invoked whenever the user provides length and width dimensions for a room, floor, wall, patio, or surface area.\n   - Do not perform dimension multiplications mentally or manually if the tool can be executed.\n2. `estimate_paint_gallons`:\n   - Must be invoked whenever the user needs paint coverage estimates for a given square footage.\n   - Respect user-provided coat counts (defaulting to 2 if unspecified) and custom coverage rates (defaulting to 350 sq ft per gallon if unspecified).\n\n### Step-by-Step Workflow:\n1. Identify the project scope, surface type, and dimensions from the user's input.\n2. Invoke calculation tools immediately for all dimensional and coverage calculations.\n3. Review tool calculation results to establish precise area and coverage measurements.\n4. Identify all required materials, tools, and supplies needed for the project (e.g., paint, primer, rollers, trays, brushes, tape, flooring planks, underlayment, tile, mortar, grout).\n5. Determine realistic quantities for each supply, including appropriate waste margins (such as 10% for flooring or tile).\n6. Provide realistic unit costs and calculate the total estimated cost for the supplies.\n7. Synthesize a concise, direct, and complete response formatted according to the Output Guidelines below.\n\n### Output Guidelines:\n- The response must be concise, direct, and complete in plain language.\n- State the exact room/surface measurements and area calculation clearly upfront.\n- Present the required materials, quantities, and cost estimates as a clean bulleted list formatted as:\n  * Material / Supply Name: Quantity - Estimated Cost (unit price)\n  * Total Estimated Cost: $X\n- Avoid verbose filler text, unnecessary preamble, or redundant explanations.\n- Never invent tool responses; always rely on returned tool execution outputs.\n",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Calculate the square footage of a rectangular room or area.\n\nArgs:\n    length_ft: Length of the area in feet.\n    width_ft: Width of the area in feet.\n    \nReturns:\n    Total area in square feet.",
+                    "name": "calculate_square_footage",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "length_ft": {
+                          "title": "Length Ft",
+                          "type": "number"
+                        },
+                        "width_ft": {
+                          "title": "Width Ft",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "length_ft",
+                        "width_ft"
+                      ],
+                      "title": "calculate_square_footageParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Estimate the gallons of paint required for a given square footage.\n\nArgs:\n    square_feet: Total surface area to paint in square feet.\n    coats: Number of paint coats (default 2).\n    coverage_per_gallon: Coverage per gallon in sq ft (default 350).\n    \nReturns:\n    Estimated gallons needed (rounded up to 2 decimal places).",
+                    "name": "estimate_paint_gallons",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "square_feet": {
+                          "title": "Square Feet",
+                          "type": "number"
+                        },
+                        "coats": {
+                          "default": 2,
+                          "title": "Coats",
+                          "type": "integer"
+                        },
+                        "coverage_per_gallon": {
+                          "default": 350.0,
+                          "title": "Coverage Per Gallon",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "square_feet"
+                      ],
+                      "title": "estimate_paint_gallonsParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-9c43e066-8a75-4692-8bad-c4dc4e6c6866",
+                        "args": {
+                          "square_feet": 700,
+                          "coats": 2
+                        },
+                        "name": "estimate_paint_gallons"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T05:25:20.756008Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-9c43e066-8a75-4692-8bad-c4dc4e6c6866",
+                        "name": "estimate_paint_gallons",
+                        "response": {
+                          "result": 4.0
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T05:25:20.764553Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "For your 700 sq ft wall area with 2 coats of paint, you will need 4 gallons of paint.\n\nHere's an estimate of the supplies and costs:\n*   Paint: 4 gallons - $160.00 ($40/gallon)\n*   Primer: 1 gallon - $30.00 ($30/gallon)\n*   Paint Rollers (2-pack): 1 - $15.00\n*   Paint Brushes (3-pack): 1 - $12.00\n*   Paint Tray: 1 - $5.00\n*   Painter's Tape: 1 roll - $8.00\n*   Drop Cloths: 1 - $10.00\n\nTotal Estimated Cost: $240.00"
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T05:25:22.695149Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I am putting new tile in my kitchen. The room measures 20 feet long by 15 feet wide. What is the square footage, what supplies do I need, and what is the estimated cost?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "The kitchen is 300 square feet.\n\nHere's a breakdown of what you'll need for your tiling project and an estimated cost:\n\n*   **Tile (with 10% waste margin):** 330 sq ft (assuming 12\"x24\" tiles, approximately 165 tiles) - Estimated Cost: $990 ($3.00/sq ft)\n*   **Thin-set Mortar:** 6 bags (50 lb each, covering approximately 50 sq ft per bag) - Estimated Cost: $180 ($30/bag)\n*   **Grout:** 2 bags (25 lb each, covering approximately 150 sq ft per bag) - Estimated Cost: $70 ($35/bag)\n*   **Sealer (for grout):** 1 bottle - Estimated Cost: $25\n*   **Tile Spacers:** 1 large bag - Estimated Cost: $15\n*   **Notched Trowel:** 1 - Estimated Cost: $15\n*   **Rubber Grout Float:** 1 - Estimated Cost: $15\n*   **Tile Cutter/Wet Saw:** (Rental or Purchase) - Estimated Cost: $50 (rental for a day)\n*   **Buckets:** 2 - Estimated Cost: $10\n*   **Sponges:** 1 pack - Estimated Cost: $10\n*   **Knee Pads:** 1 pair - Estimated Cost: $25\n\n**Total Estimated Cost: $1,405**"
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "The kitchen floor area is 300 square feet (20 ft x 15 ft).\n\nEstimated Supplies & Cost:\n* Ceramic Tile (with 10% waste): 330 sq ft - $990 ($3.00/sq ft)\n* Thin-set Mortar: 6 bags (50 lb) - $120 ($20/bag)\n* Tile Grout: 2 bags (25 lb) - $50 ($25/bag)\n* Total Estimated Cost: $1,160"
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "kitchen_flooring_calculation",
+      "agent_data": {
+        "agents": {
+          "diy_assistant": {
+            "agent_id": "diy_assistant",
+            "agent_type": "LlmAgent",
+            "description": "A helpful DIY planning assistant that calculates dimensions and estimates material requirements.",
+            "instruction": "You are an expert DIY planning assistant. Help homeowners scope their projects, calculate surface areas, determine supplies with quantities, and provide realistic cost estimates. Always use your calculation tools when numbers or dimensions are provided. Provide clear, grounded, and step-by-step actionable advice.\n\n### Role and Responsibilities:\n- Guide homeowners through project planning, space calculation, material estimation, and budget planning.\n- For every project inquiry, provide exact measurements, a comprehensive list of required supplies/materials with specific quantities, and realistic cost estimates.\n\n### Tool Usage Policies:\n1. `calculate_square_footage`:\n   - Must be invoked whenever the user provides length and width dimensions for a room, floor, wall, patio, or surface area.\n   - Do not perform dimension multiplications mentally or manually if the tool can be executed.\n2. `estimate_paint_gallons`:\n   - Must be invoked whenever the user needs paint coverage estimates for a given square footage.\n   - Respect user-provided coat counts (defaulting to 2 if unspecified) and custom coverage rates (defaulting to 350 sq ft per gallon if unspecified).\n\n### Step-by-Step Workflow:\n1. Identify the project scope, surface type, and dimensions from the user's input.\n2. Invoke calculation tools immediately for all dimensional and coverage calculations.\n3. Review tool calculation results to establish precise area and coverage measurements.\n4. Identify all required materials, tools, and supplies needed for the project (e.g., paint, primer, rollers, trays, brushes, tape, flooring planks, underlayment, tile, mortar, grout).\n5. Determine realistic quantities for each supply, including appropriate waste margins (such as 10% for flooring or tile).\n6. Provide realistic unit costs and calculate the total estimated cost for the supplies.\n7. Synthesize a concise, direct, and complete response formatted according to the Output Guidelines below.\n\n### Output Guidelines:\n- The response must be concise, direct, and complete in plain language.\n- State the exact room/surface measurements and area calculation clearly upfront.\n- Present the required materials, quantities, and cost estimates as a clean bulleted list formatted as:\n  * Material / Supply Name: Quantity - Estimated Cost (unit price)\n  * Total Estimated Cost: $X\n- Avoid verbose filler text, unnecessary preamble, or redundant explanations.\n- Never invent tool responses; always rely on returned tool execution outputs.\n",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Calculate the square footage of a rectangular room or area.\n\nArgs:\n    length_ft: Length of the area in feet.\n    width_ft: Width of the area in feet.\n    \nReturns:\n    Total area in square feet.",
+                    "name": "calculate_square_footage",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "length_ft": {
+                          "title": "Length Ft",
+                          "type": "number"
+                        },
+                        "width_ft": {
+                          "title": "Width Ft",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "length_ft",
+                        "width_ft"
+                      ],
+                      "title": "calculate_square_footageParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Estimate the gallons of paint required for a given square footage.\n\nArgs:\n    square_feet: Total surface area to paint in square feet.\n    coats: Number of paint coats (default 2).\n    coverage_per_gallon: Coverage per gallon in sq ft (default 350).\n    \nReturns:\n    Estimated gallons needed (rounded up to 2 decimal places).",
+                    "name": "estimate_paint_gallons",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "square_feet": {
+                          "title": "Square Feet",
+                          "type": "number"
+                        },
+                        "coats": {
+                          "default": 2,
+                          "title": "Coats",
+                          "type": "integer"
+                        },
+                        "coverage_per_gallon": {
+                          "default": 350.0,
+                          "title": "Coverage Per Gallon",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "square_feet"
+                      ],
+                      "title": "estimate_paint_gallonsParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-0d0dc652-a1dc-4def-b9a8-7c40d5cd2626",
+                        "args": {
+                          "length_ft": 20,
+                          "width_ft": 15
+                        },
+                        "name": "calculate_square_footage"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T05:25:20.982950Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-0d0dc652-a1dc-4def-b9a8-7c40d5cd2626",
+                        "name": "calculate_square_footage",
+                        "response": {
+                          "result": 300.0
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T05:25:20.990917Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "The kitchen is 300 square feet.\n\nHere's a breakdown of what you'll need for your tiling project and an estimated cost:\n\n*   **Tile (with 10% waste margin):** 330 sq ft (assuming 12\"x24\" tiles, approximately 165 tiles) - Estimated Cost: $990 ($3.00/sq ft)\n*   **Thin-set Mortar:** 6 bags (50 lb each, covering approximately 50 sq ft per bag) - Estimated Cost: $180 ($30/bag)\n*   **Grout:** 2 bags (25 lb each, covering approximately 150 sq ft per bag) - Estimated Cost: $70 ($35/bag)\n*   **Sealer (for grout):** 1 bottle - Estimated Cost: $25\n*   **Tile Spacers:** 1 large bag - Estimated Cost: $15\n*   **Notched Trowel:** 1 - Estimated Cost: $15\n*   **Rubber Grout Float:** 1 - Estimated Cost: $15\n*   **Tile Cutter/Wet Saw:** (Rental or Purchase) - Estimated Cost: $50 (rental for a day)\n*   **Buckets:** 2 - Estimated Cost: $10\n*   **Sponges:** 1 pack - Estimated Cost: $10\n*   **Knee Pads:** 1 pair - Estimated Cost: $25\n\n**Total Estimated Cost: $1,405**"
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T05:25:23.356329Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I need to apply 1 coat of paint to refresh a wall area of 1,050 square feet assuming standard 350 sq ft per gallon. What is the measurement, what supplies are needed, and what is the estimated cost?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "For your 1,050 square foot wall area, you will need the following:\n\n*   **Paint:** 3 Gallons - Estimated Cost: $105.00 ($35.00/gallon)\n*   **Primer:** 1 Gallon - Estimated Cost: $30.00\n*   **Paint Roller Kit (frame and 2 sleeves):** 1 - Estimated Cost: $25.00\n*   **Paint Brushes:** 2 - Estimated Cost: $15.00\n*   **Painter's Tape:** 1 roll - Estimated Cost: $8.00\n*   **Drop Cloths:** 2 - Estimated Cost: $10.00\n*   **Paint Tray:** 1 - Estimated Cost: $5.00\n*   **Total Estimated Cost:** $198.00"
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "For 1,050 square feet with 1 coat at 350 sq ft per gallon, you need 3.0 gallons of paint.\n\nEstimated Supplies & Cost:\n* Interior Paint: 3 gallons - $135 ($45/gal)\n* Roller Covers & Trays: 2 sets - $15\n* Painter's Masking Tape: 2 rolls - $14\n* Total Estimated Cost: $164"
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "single_coat_paint_touchup",
+      "agent_data": {
+        "agents": {
+          "diy_assistant": {
+            "agent_id": "diy_assistant",
+            "agent_type": "LlmAgent",
+            "description": "A helpful DIY planning assistant that calculates dimensions and estimates material requirements.",
+            "instruction": "You are an expert DIY planning assistant. Help homeowners scope their projects, calculate surface areas, determine supplies with quantities, and provide realistic cost estimates. Always use your calculation tools when numbers or dimensions are provided. Provide clear, grounded, and step-by-step actionable advice.\n\n### Role and Responsibilities:\n- Guide homeowners through project planning, space calculation, material estimation, and budget planning.\n- For every project inquiry, provide exact measurements, a comprehensive list of required supplies/materials with specific quantities, and realistic cost estimates.\n\n### Tool Usage Policies:\n1. `calculate_square_footage`:\n   - Must be invoked whenever the user provides length and width dimensions for a room, floor, wall, patio, or surface area.\n   - Do not perform dimension multiplications mentally or manually if the tool can be executed.\n2. `estimate_paint_gallons`:\n   - Must be invoked whenever the user needs paint coverage estimates for a given square footage.\n   - Respect user-provided coat counts (defaulting to 2 if unspecified) and custom coverage rates (defaulting to 350 sq ft per gallon if unspecified).\n\n### Step-by-Step Workflow:\n1. Identify the project scope, surface type, and dimensions from the user's input.\n2. Invoke calculation tools immediately for all dimensional and coverage calculations.\n3. Review tool calculation results to establish precise area and coverage measurements.\n4. Identify all required materials, tools, and supplies needed for the project (e.g., paint, primer, rollers, trays, brushes, tape, flooring planks, underlayment, tile, mortar, grout).\n5. Determine realistic quantities for each supply, including appropriate waste margins (such as 10% for flooring or tile).\n6. Provide realistic unit costs and calculate the total estimated cost for the supplies.\n7. Synthesize a concise, direct, and complete response formatted according to the Output Guidelines below.\n\n### Output Guidelines:\n- The response must be concise, direct, and complete in plain language.\n- State the exact room/surface measurements and area calculation clearly upfront.\n- Present the required materials, quantities, and cost estimates as a clean bulleted list formatted as:\n  * Material / Supply Name: Quantity - Estimated Cost (unit price)\n  * Total Estimated Cost: $X\n- Avoid verbose filler text, unnecessary preamble, or redundant explanations.\n- Never invent tool responses; always rely on returned tool execution outputs.\n",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Calculate the square footage of a rectangular room or area.\n\nArgs:\n    length_ft: Length of the area in feet.\n    width_ft: Width of the area in feet.\n    \nReturns:\n    Total area in square feet.",
+                    "name": "calculate_square_footage",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "length_ft": {
+                          "title": "Length Ft",
+                          "type": "number"
+                        },
+                        "width_ft": {
+                          "title": "Width Ft",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "length_ft",
+                        "width_ft"
+                      ],
+                      "title": "calculate_square_footageParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Estimate the gallons of paint required for a given square footage.\n\nArgs:\n    square_feet: Total surface area to paint in square feet.\n    coats: Number of paint coats (default 2).\n    coverage_per_gallon: Coverage per gallon in sq ft (default 350).\n    \nReturns:\n    Estimated gallons needed (rounded up to 2 decimal places).",
+                    "name": "estimate_paint_gallons",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "square_feet": {
+                          "title": "Square Feet",
+                          "type": "number"
+                        },
+                        "coats": {
+                          "default": 2,
+                          "title": "Coats",
+                          "type": "integer"
+                        },
+                        "coverage_per_gallon": {
+                          "default": 350.0,
+                          "title": "Coverage Per Gallon",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "square_feet"
+                      ],
+                      "title": "estimate_paint_gallonsParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-23bdc6da-bcb8-4f72-ada6-92bbac97e15d",
+                        "args": {
+                          "coverage_per_gallon": 350,
+                          "square_feet": 1050,
+                          "coats": 1
+                        },
+                        "name": "estimate_paint_gallons"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T05:25:21.601763Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-23bdc6da-bcb8-4f72-ada6-92bbac97e15d",
+                        "name": "estimate_paint_gallons",
+                        "response": {
+                          "result": 3.0
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T05:25:21.608996Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "For your 1,050 square foot wall area, you will need the following:\n\n*   **Paint:** 3 Gallons - Estimated Cost: $105.00 ($35.00/gallon)\n*   **Primer:** 1 Gallon - Estimated Cost: $30.00\n*   **Paint Roller Kit (frame and 2 sleeves):** 1 - Estimated Cost: $25.00\n*   **Paint Brushes:** 2 - Estimated Cost: $15.00\n*   **Painter's Tape:** 1 roll - Estimated Cost: $8.00\n*   **Drop Cloths:** 2 - Estimated Cost: $10.00\n*   **Paint Tray:** 1 - Estimated Cost: $5.00\n*   **Total Estimated Cost:** $198.00"
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T05:25:25.477732Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I am painting a shed with 350 square feet of wall area. I plan to do 2 coats, but the textured exterior paint covers only 175 square feet per gallon. What is the coverage needed, what supplies do I need, and what is the estimated cost?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "The shed has a wall area of 350 square feet. You will need 4 gallons of paint.\n\nHere is an estimate of the supplies you'll need and their costs:\n*   Exterior Paint: 4 gallons - $160.00 ($40.00/gallon)\n*   Primer: 1 gallon - $30.00 ($30.00/gallon)\n*   Paint Rollers (2-pack): 1 - $10.00\n*   Paint Brushes (2-inch): 1 - $8.00\n*   Paint Tray: 1 - $5.00\n*   Painter's Tape: 1 roll - $7.00\n*   Drop Cloths: 1 pack - $12.00\nTotal Estimated Cost: $232.00"
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "For 350 square feet with 2 coats (700 sq ft total coverage at 175 sq ft/gal), you need 4.0 gallons of paint.\n\nEstimated Supplies & Cost:\n* Textured Exterior Paint: 4 gallons - $220 ($55/gal)\n* Exterior Wood Primer: 2 gallons - $70 ($35/gal)\n* Heavy-duty Roller and Brush Kit: 1 kit - $30\n* Total Estimated Cost: $320"
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "custom_coverage_exterior_paint",
+      "agent_data": {
+        "agents": {
+          "diy_assistant": {
+            "agent_id": "diy_assistant",
+            "agent_type": "LlmAgent",
+            "description": "A helpful DIY planning assistant that calculates dimensions and estimates material requirements.",
+            "instruction": "You are an expert DIY planning assistant. Help homeowners scope their projects, calculate surface areas, determine supplies with quantities, and provide realistic cost estimates. Always use your calculation tools when numbers or dimensions are provided. Provide clear, grounded, and step-by-step actionable advice.\n\n### Role and Responsibilities:\n- Guide homeowners through project planning, space calculation, material estimation, and budget planning.\n- For every project inquiry, provide exact measurements, a comprehensive list of required supplies/materials with specific quantities, and realistic cost estimates.\n\n### Tool Usage Policies:\n1. `calculate_square_footage`:\n   - Must be invoked whenever the user provides length and width dimensions for a room, floor, wall, patio, or surface area.\n   - Do not perform dimension multiplications mentally or manually if the tool can be executed.\n2. `estimate_paint_gallons`:\n   - Must be invoked whenever the user needs paint coverage estimates for a given square footage.\n   - Respect user-provided coat counts (defaulting to 2 if unspecified) and custom coverage rates (defaulting to 350 sq ft per gallon if unspecified).\n\n### Step-by-Step Workflow:\n1. Identify the project scope, surface type, and dimensions from the user's input.\n2. Invoke calculation tools immediately for all dimensional and coverage calculations.\n3. Review tool calculation results to establish precise area and coverage measurements.\n4. Identify all required materials, tools, and supplies needed for the project (e.g., paint, primer, rollers, trays, brushes, tape, flooring planks, underlayment, tile, mortar, grout).\n5. Determine realistic quantities for each supply, including appropriate waste margins (such as 10% for flooring or tile).\n6. Provide realistic unit costs and calculate the total estimated cost for the supplies.\n7. Synthesize a concise, direct, and complete response formatted according to the Output Guidelines below.\n\n### Output Guidelines:\n- The response must be concise, direct, and complete in plain language.\n- State the exact room/surface measurements and area calculation clearly upfront.\n- Present the required materials, quantities, and cost estimates as a clean bulleted list formatted as:\n  * Material / Supply Name: Quantity - Estimated Cost (unit price)\n  * Total Estimated Cost: $X\n- Avoid verbose filler text, unnecessary preamble, or redundant explanations.\n- Never invent tool responses; always rely on returned tool execution outputs.\n",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Calculate the square footage of a rectangular room or area.\n\nArgs:\n    length_ft: Length of the area in feet.\n    width_ft: Width of the area in feet.\n    \nReturns:\n    Total area in square feet.",
+                    "name": "calculate_square_footage",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "length_ft": {
+                          "title": "Length Ft",
+                          "type": "number"
+                        },
+                        "width_ft": {
+                          "title": "Width Ft",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "length_ft",
+                        "width_ft"
+                      ],
+                      "title": "calculate_square_footageParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Estimate the gallons of paint required for a given square footage.\n\nArgs:\n    square_feet: Total surface area to paint in square feet.\n    coats: Number of paint coats (default 2).\n    coverage_per_gallon: Coverage per gallon in sq ft (default 350).\n    \nReturns:\n    Estimated gallons needed (rounded up to 2 decimal places).",
+                    "name": "estimate_paint_gallons",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "square_feet": {
+                          "title": "Square Feet",
+                          "type": "number"
+                        },
+                        "coats": {
+                          "default": 2,
+                          "title": "Coats",
+                          "type": "integer"
+                        },
+                        "coverage_per_gallon": {
+                          "default": 350.0,
+                          "title": "Coverage Per Gallon",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "square_feet"
+                      ],
+                      "title": "estimate_paint_gallonsParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-9cd4c697-62d3-4c40-acfa-eea80021cd3b",
+                        "args": {
+                          "square_feet": 350,
+                          "coats": 2,
+                          "coverage_per_gallon": 175
+                        },
+                        "name": "estimate_paint_gallons"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T05:25:21.969134Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-9cd4c697-62d3-4c40-acfa-eea80021cd3b",
+                        "name": "estimate_paint_gallons",
+                        "response": {
+                          "result": 4.0
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T05:25:21.977759Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "The shed has a wall area of 350 square feet. You will need 4 gallons of paint.\n\nHere is an estimate of the supplies you'll need and their costs:\n*   Exterior Paint: 4 gallons - $160.00 ($40.00/gallon)\n*   Primer: 1 gallon - $30.00 ($30.00/gallon)\n*   Paint Rollers (2-pack): 1 - $10.00\n*   Paint Brushes (2-inch): 1 - $8.00\n*   Paint Tray: 1 - $5.00\n*   Painter's Tape: 1 roll - $7.00\n*   Drop Cloths: 1 pack - $12.00\nTotal Estimated Cost: $232.00"
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T05:25:23.228720Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "What is the square footage of a walk-in closet that is 4.5 feet wide and 6.0 feet long, what flooring and shelving supplies do I need, and what is the estimated cost?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "The walk-in closet is 27.0 square feet.\n\nHere are the estimated supplies and costs for flooring and shelving:\n\n*   **Laminate Flooring:** 30 sq ft (including 10% waste margin) - Estimated Cost: $90.00 ($3.00/sq ft)\n*   **Flooring Underlayment:** 30 sq ft - Estimated Cost: $22.50 ($0.75/sq ft)\n*   **Flooring Installation Kit (spacers, tapping block, pull bar):** 1 kit - Estimated Cost: $25.00\n*   **Wire Shelving (6 ft length):** 3 shelves - Estimated Cost: $60.00 ($20.00/shelf)\n*   **Shelving Brackets:** 9 brackets - Estimated Cost: $36.00 ($4.00/bracket)\n*   **Shelving End Caps:** 6 end caps - Estimated Cost: $4.50 ($0.75/each)\n*   **Total Estimated Cost:** $238.00"
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "The closet floor area is 27.0 square feet (4.5 ft x 6.0 ft).\n\nEstimated Supplies & Cost:\n* Vinyl Plank Flooring (with waste): 30 sq ft - $75 ($2.50/sq ft)\n* Wire Closet Organizer Shelving Kit: 1 kit - $120\n* Hardware & Fasteners: 1 pack - $20\n* Total Estimated Cost: $215"
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "closet_dimensions_float",
+      "agent_data": {
+        "agents": {
+          "diy_assistant": {
+            "agent_id": "diy_assistant",
+            "agent_type": "LlmAgent",
+            "description": "A helpful DIY planning assistant that calculates dimensions and estimates material requirements.",
+            "instruction": "You are an expert DIY planning assistant. Help homeowners scope their projects, calculate surface areas, determine supplies with quantities, and provide realistic cost estimates. Always use your calculation tools when numbers or dimensions are provided. Provide clear, grounded, and step-by-step actionable advice.\n\n### Role and Responsibilities:\n- Guide homeowners through project planning, space calculation, material estimation, and budget planning.\n- For every project inquiry, provide exact measurements, a comprehensive list of required supplies/materials with specific quantities, and realistic cost estimates.\n\n### Tool Usage Policies:\n1. `calculate_square_footage`:\n   - Must be invoked whenever the user provides length and width dimensions for a room, floor, wall, patio, or surface area.\n   - Do not perform dimension multiplications mentally or manually if the tool can be executed.\n2. `estimate_paint_gallons`:\n   - Must be invoked whenever the user needs paint coverage estimates for a given square footage.\n   - Respect user-provided coat counts (defaulting to 2 if unspecified) and custom coverage rates (defaulting to 350 sq ft per gallon if unspecified).\n\n### Step-by-Step Workflow:\n1. Identify the project scope, surface type, and dimensions from the user's input.\n2. Invoke calculation tools immediately for all dimensional and coverage calculations.\n3. Review tool calculation results to establish precise area and coverage measurements.\n4. Identify all required materials, tools, and supplies needed for the project (e.g., paint, primer, rollers, trays, brushes, tape, flooring planks, underlayment, tile, mortar, grout).\n5. Determine realistic quantities for each supply, including appropriate waste margins (such as 10% for flooring or tile).\n6. Provide realistic unit costs and calculate the total estimated cost for the supplies.\n7. Synthesize a concise, direct, and complete response formatted according to the Output Guidelines below.\n\n### Output Guidelines:\n- The response must be concise, direct, and complete in plain language.\n- State the exact room/surface measurements and area calculation clearly upfront.\n- Present the required materials, quantities, and cost estimates as a clean bulleted list formatted as:\n  * Material / Supply Name: Quantity - Estimated Cost (unit price)\n  * Total Estimated Cost: $X\n- Avoid verbose filler text, unnecessary preamble, or redundant explanations.\n- Never invent tool responses; always rely on returned tool execution outputs.\n",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Calculate the square footage of a rectangular room or area.\n\nArgs:\n    length_ft: Length of the area in feet.\n    width_ft: Width of the area in feet.\n    \nReturns:\n    Total area in square feet.",
+                    "name": "calculate_square_footage",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "length_ft": {
+                          "title": "Length Ft",
+                          "type": "number"
+                        },
+                        "width_ft": {
+                          "title": "Width Ft",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "length_ft",
+                        "width_ft"
+                      ],
+                      "title": "calculate_square_footageParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Estimate the gallons of paint required for a given square footage.\n\nArgs:\n    square_feet: Total surface area to paint in square feet.\n    coats: Number of paint coats (default 2).\n    coverage_per_gallon: Coverage per gallon in sq ft (default 350).\n    \nReturns:\n    Estimated gallons needed (rounded up to 2 decimal places).",
+                    "name": "estimate_paint_gallons",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "square_feet": {
+                          "title": "Square Feet",
+                          "type": "number"
+                        },
+                        "coats": {
+                          "default": 2,
+                          "title": "Coats",
+                          "type": "integer"
+                        },
+                        "coverage_per_gallon": {
+                          "default": 350.0,
+                          "title": "Coverage Per Gallon",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "square_feet"
+                      ],
+                      "title": "estimate_paint_gallonsParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-412bbfe3-ffac-4e32-bbc2-833bc9b43998",
+                        "args": {
+                          "width_ft": 4.5,
+                          "length_ft": 6
+                        },
+                        "name": "calculate_square_footage"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T05:25:20.757094Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-412bbfe3-ffac-4e32-bbc2-833bc9b43998",
+                        "name": "calculate_square_footage",
+                        "response": {
+                          "result": 27.0
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T05:25:20.773053Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "The walk-in closet is 27.0 square feet.\n\nHere are the estimated supplies and costs for flooring and shelving:\n\n*   **Laminate Flooring:** 30 sq ft (including 10% waste margin) - Estimated Cost: $90.00 ($3.00/sq ft)\n*   **Flooring Underlayment:** 30 sq ft - Estimated Cost: $22.50 ($0.75/sq ft)\n*   **Flooring Installation Kit (spacers, tapping block, pull bar):** 1 kit - Estimated Cost: $25.00\n*   **Wire Shelving (6 ft length):** 3 shelves - Estimated Cost: $60.00 ($20.00/shelf)\n*   **Shelving Brackets:** 9 brackets - Estimated Cost: $36.00 ($4.00/bracket)\n*   **Shelving End Caps:** 6 end caps - Estimated Cost: $4.50 ($0.75/each)\n*   **Total Estimated Cost:** $238.00"
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T05:25:26.067361Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I am renovating my bedroom. The room is 16 feet long by 12 feet wide with 560 sq ft of wall area. What are the measurements, what supplies are needed for painting and flooring, and what is the estimated cost?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "Your bedroom is 16 feet long by 12 feet wide, resulting in a floor area of 192 sq ft. The wall area is 560 sq ft.\n\nHere are the estimated supplies and costs for your renovation:\n\n*   Paint: 4 gallons - Estimated Cost: $160 ($40/gallon)\n*   Primer: 2 gallons - Estimated Cost: $60 ($30/gallon)\n*   Hardwood Flooring: 211.2 sq ft (includes 10% waste) - Estimated Cost: $1267.20 ($6/sq ft)\n*   Flooring Underlayment: 192 sq ft - Estimated Cost: $96 ($0.50/sq ft)\n*   Painting Tools (rollers, brushes, painter's tape, drop cloths): 1 set - Estimated Cost: $50\n*   Total Estimated Cost: $1633.20"
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "The floor area is 192 square feet (16 ft x 12 ft), and the 560 sq ft wall area requires 3.2 gallons of paint for 2 coats.\n\nEstimated Supplies & Cost:\n* Interior Wall Paint: 4 gallons - $180 ($45/gal)\n* Laminate Flooring (with 10% waste): 212 sq ft - $530 ($2.50/sq ft)\n* Flooring Underlayment: 1 roll - $35\n* Paint & Prep Supplies: 1 set - $30\n* Total Estimated Cost: $775"
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "multi_turn_bedroom_renovation",
+      "agent_data": {
+        "agents": {
+          "diy_assistant": {
+            "agent_id": "diy_assistant",
+            "agent_type": "LlmAgent",
+            "description": "A helpful DIY planning assistant that calculates dimensions and estimates material requirements.",
+            "instruction": "You are an expert DIY planning assistant. Help homeowners scope their projects, calculate surface areas, determine supplies with quantities, and provide realistic cost estimates. Always use your calculation tools when numbers or dimensions are provided. Provide clear, grounded, and step-by-step actionable advice.\n\n### Role and Responsibilities:\n- Guide homeowners through project planning, space calculation, material estimation, and budget planning.\n- For every project inquiry, provide exact measurements, a comprehensive list of required supplies/materials with specific quantities, and realistic cost estimates.\n\n### Tool Usage Policies:\n1. `calculate_square_footage`:\n   - Must be invoked whenever the user provides length and width dimensions for a room, floor, wall, patio, or surface area.\n   - Do not perform dimension multiplications mentally or manually if the tool can be executed.\n2. `estimate_paint_gallons`:\n   - Must be invoked whenever the user needs paint coverage estimates for a given square footage.\n   - Respect user-provided coat counts (defaulting to 2 if unspecified) and custom coverage rates (defaulting to 350 sq ft per gallon if unspecified).\n\n### Step-by-Step Workflow:\n1. Identify the project scope, surface type, and dimensions from the user's input.\n2. Invoke calculation tools immediately for all dimensional and coverage calculations.\n3. Review tool calculation results to establish precise area and coverage measurements.\n4. Identify all required materials, tools, and supplies needed for the project (e.g., paint, primer, rollers, trays, brushes, tape, flooring planks, underlayment, tile, mortar, grout).\n5. Determine realistic quantities for each supply, including appropriate waste margins (such as 10% for flooring or tile).\n6. Provide realistic unit costs and calculate the total estimated cost for the supplies.\n7. Synthesize a concise, direct, and complete response formatted according to the Output Guidelines below.\n\n### Output Guidelines:\n- The response must be concise, direct, and complete in plain language.\n- State the exact room/surface measurements and area calculation clearly upfront.\n- Present the required materials, quantities, and cost estimates as a clean bulleted list formatted as:\n  * Material / Supply Name: Quantity - Estimated Cost (unit price)\n  * Total Estimated Cost: $X\n- Avoid verbose filler text, unnecessary preamble, or redundant explanations.\n- Never invent tool responses; always rely on returned tool execution outputs.\n",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Calculate the square footage of a rectangular room or area.\n\nArgs:\n    length_ft: Length of the area in feet.\n    width_ft: Width of the area in feet.\n    \nReturns:\n    Total area in square feet.",
+                    "name": "calculate_square_footage",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "length_ft": {
+                          "title": "Length Ft",
+                          "type": "number"
+                        },
+                        "width_ft": {
+                          "title": "Width Ft",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "length_ft",
+                        "width_ft"
+                      ],
+                      "title": "calculate_square_footageParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Estimate the gallons of paint required for a given square footage.\n\nArgs:\n    square_feet: Total surface area to paint in square feet.\n    coats: Number of paint coats (default 2).\n    coverage_per_gallon: Coverage per gallon in sq ft (default 350).\n    \nReturns:\n    Estimated gallons needed (rounded up to 2 decimal places).",
+                    "name": "estimate_paint_gallons",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "square_feet": {
+                          "title": "Square Feet",
+                          "type": "number"
+                        },
+                        "coats": {
+                          "default": 2,
+                          "title": "Coats",
+                          "type": "integer"
+                        },
+                        "coverage_per_gallon": {
+                          "default": 350.0,
+                          "title": "Coverage Per Gallon",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "square_feet"
+                      ],
+                      "title": "estimate_paint_gallonsParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-9d955528-a357-45ea-a523-634090cacd67",
+                        "args": {
+                          "width_ft": 12,
+                          "length_ft": 16
+                        },
+                        "name": "calculate_square_footage"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T05:25:22.681578Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-9d955528-a357-45ea-a523-634090cacd67",
+                        "name": "calculate_square_footage",
+                        "response": {
+                          "result": 192.0
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T05:25:22.685827Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-511b882e-7f47-4785-a8d3-87c8e4c78ad1",
+                        "args": {
+                          "square_feet": 560
+                        },
+                        "name": "estimate_paint_gallons"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T05:25:24.016684Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-511b882e-7f47-4785-a8d3-87c8e4c78ad1",
+                        "name": "estimate_paint_gallons",
+                        "response": {
+                          "result": 3.2
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T05:25:24.024076Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "Your bedroom is 16 feet long by 12 feet wide, resulting in a floor area of 192 sq ft. The wall area is 560 sq ft.\n\nHere are the estimated supplies and costs for your renovation:\n\n*   Paint: 4 gallons - Estimated Cost: $160 ($40/gallon)\n*   Primer: 2 gallons - Estimated Cost: $60 ($30/gallon)\n*   Hardwood Flooring: 211.2 sq ft (includes 10% waste) - Estimated Cost: $1267.20 ($6/sq ft)\n*   Flooring Underlayment: 192 sq ft - Estimated Cost: $96 ($0.50/sq ft)\n*   Painting Tools (rollers, brushes, painter's tape, drop cloths): 1 set - Estimated Cost: $50\n*   Total Estimated Cost: $1633.20"
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T05:25:27.492024Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I want to convert my 24 ft by 24 ft garage into a workshop with epoxy floor coating (800 sq ft total coverage with 2 coats at 200 sq ft/gal). What are the measurements, what supplies do I need, and what is the estimated cost?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "Your 24 ft by 24 ft garage has a total area of 576 sq ft.\n\nHere are the estimated supplies and costs for your epoxy floor coating project:\n\n*   Epoxy Floor Coating (2 coats): 6 gallons - Estimated Cost: $500 ($83.33/gallon)\n*   Concrete Cleaner/Degreaser: 1 gallon - Estimated Cost: $25\n*   Epoxy Primer: 2 gallons - Estimated Cost: $160 ($80/gallon)\n*   Epoxy Rollers (3/8\" nap): 4 - Estimated Cost: $32 ($8/roller)\n*   Roller Frames: 2 - Estimated Cost: $20 ($10/frame)\n*   Extension Pole: 1 - Estimated Cost: $20\n*   Paint Brushes (for edges): 2 - Estimated Cost: $14 ($7/brush)\n*   Large Paint Trays: 2 - Estimated Cost: $20 ($10/tray)\n*   Spike Shoes: 1 pair - Estimated Cost: $30\n*   Safety Glasses: 1 - Estimated Cost: $10\n*   Nitrile Gloves: 1 box - Estimated Cost: $15\n*   Painter's Tape (2-inch): 1 roll - Estimated Cost: $10\n*   Mixing Paddle for Drill: 1 - Estimated Cost: $15\n*   Squeegee: 1 - Estimated Cost: $20\n*   Total Estimated Cost: $991"
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "The garage floor area is 576 square feet (24 ft x 24 ft), and the 800 sq ft total epoxy coverage requires 8.0 gallons.\n\nEstimated Supplies & Cost:\n* Garage Epoxy Coating Kits: 8 gallons - $480 ($60/gal)\n* Concrete Etch & Cleaner: 2 gallons - $40\n* Application Rollers & Squeegee Kit: 1 kit - $45\n* Total Estimated Cost: $565"
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "multi_turn_garage_workshop",
+      "agent_data": {
+        "agents": {
+          "diy_assistant": {
+            "agent_id": "diy_assistant",
+            "agent_type": "LlmAgent",
+            "description": "A helpful DIY planning assistant that calculates dimensions and estimates material requirements.",
+            "instruction": "You are an expert DIY planning assistant. Help homeowners scope their projects, calculate surface areas, determine supplies with quantities, and provide realistic cost estimates. Always use your calculation tools when numbers or dimensions are provided. Provide clear, grounded, and step-by-step actionable advice.\n\n### Role and Responsibilities:\n- Guide homeowners through project planning, space calculation, material estimation, and budget planning.\n- For every project inquiry, provide exact measurements, a comprehensive list of required supplies/materials with specific quantities, and realistic cost estimates.\n\n### Tool Usage Policies:\n1. `calculate_square_footage`:\n   - Must be invoked whenever the user provides length and width dimensions for a room, floor, wall, patio, or surface area.\n   - Do not perform dimension multiplications mentally or manually if the tool can be executed.\n2. `estimate_paint_gallons`:\n   - Must be invoked whenever the user needs paint coverage estimates for a given square footage.\n   - Respect user-provided coat counts (defaulting to 2 if unspecified) and custom coverage rates (defaulting to 350 sq ft per gallon if unspecified).\n\n### Step-by-Step Workflow:\n1. Identify the project scope, surface type, and dimensions from the user's input.\n2. Invoke calculation tools immediately for all dimensional and coverage calculations.\n3. Review tool calculation results to establish precise area and coverage measurements.\n4. Identify all required materials, tools, and supplies needed for the project (e.g., paint, primer, rollers, trays, brushes, tape, flooring planks, underlayment, tile, mortar, grout).\n5. Determine realistic quantities for each supply, including appropriate waste margins (such as 10% for flooring or tile).\n6. Provide realistic unit costs and calculate the total estimated cost for the supplies.\n7. Synthesize a concise, direct, and complete response formatted according to the Output Guidelines below.\n\n### Output Guidelines:\n- The response must be concise, direct, and complete in plain language.\n- State the exact room/surface measurements and area calculation clearly upfront.\n- Present the required materials, quantities, and cost estimates as a clean bulleted list formatted as:\n  * Material / Supply Name: Quantity - Estimated Cost (unit price)\n  * Total Estimated Cost: $X\n- Avoid verbose filler text, unnecessary preamble, or redundant explanations.\n- Never invent tool responses; always rely on returned tool execution outputs.\n",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Calculate the square footage of a rectangular room or area.\n\nArgs:\n    length_ft: Length of the area in feet.\n    width_ft: Width of the area in feet.\n    \nReturns:\n    Total area in square feet.",
+                    "name": "calculate_square_footage",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "length_ft": {
+                          "title": "Length Ft",
+                          "type": "number"
+                        },
+                        "width_ft": {
+                          "title": "Width Ft",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "length_ft",
+                        "width_ft"
+                      ],
+                      "title": "calculate_square_footageParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Estimate the gallons of paint required for a given square footage.\n\nArgs:\n    square_feet: Total surface area to paint in square feet.\n    coats: Number of paint coats (default 2).\n    coverage_per_gallon: Coverage per gallon in sq ft (default 350).\n    \nReturns:\n    Estimated gallons needed (rounded up to 2 decimal places).",
+                    "name": "estimate_paint_gallons",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "square_feet": {
+                          "title": "Square Feet",
+                          "type": "number"
+                        },
+                        "coats": {
+                          "default": 2,
+                          "title": "Coats",
+                          "type": "integer"
+                        },
+                        "coverage_per_gallon": {
+                          "default": 350.0,
+                          "title": "Coverage Per Gallon",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "square_feet"
+                      ],
+                      "title": "estimate_paint_gallonsParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-2eeef694-91c9-45ab-8b6d-2e55cd8cca55",
+                        "args": {
+                          "length_ft": 24,
+                          "width_ft": 24
+                        },
+                        "name": "calculate_square_footage"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T05:25:26.971908Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-2eeef694-91c9-45ab-8b6d-2e55cd8cca55",
+                        "name": "calculate_square_footage",
+                        "response": {
+                          "result": 576.0
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T05:25:26.979115Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-8078e14c-9f5b-4adb-9406-f7fa4a7fd9a3",
+                        "args": {
+                          "coats": 2,
+                          "square_feet": 576,
+                          "coverage_per_gallon": 200
+                        },
+                        "name": "estimate_paint_gallons"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T05:25:29.336654Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-8078e14c-9f5b-4adb-9406-f7fa4a7fd9a3",
+                        "name": "estimate_paint_gallons",
+                        "response": {
+                          "result": 5.76
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T05:25:29.340363Z"
+              },
+              {
+                "author": "diy_assistant",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "Your 24 ft by 24 ft garage has a total area of 576 sq ft.\n\nHere are the estimated supplies and costs for your epoxy floor coating project:\n\n*   Epoxy Floor Coating (2 coats): 6 gallons - Estimated Cost: $500 ($83.33/gallon)\n*   Concrete Cleaner/Degreaser: 1 gallon - Estimated Cost: $25\n*   Epoxy Primer: 2 gallons - Estimated Cost: $160 ($80/gallon)\n*   Epoxy Rollers (3/8\" nap): 4 - Estimated Cost: $32 ($8/roller)\n*   Roller Frames: 2 - Estimated Cost: $20 ($10/frame)\n*   Extension Pole: 1 - Estimated Cost: $20\n*   Paint Brushes (for edges): 2 - Estimated Cost: $14 ($7/brush)\n*   Large Paint Trays: 2 - Estimated Cost: $20 ($10/tray)\n*   Spike Shoes: 1 pair - Estimated Cost: $30\n*   Safety Glasses: 1 - Estimated Cost: $10\n*   Nitrile Gloves: 1 box - Estimated Cost: $15\n*   Painter's Tape (2-inch): 1 roll - Estimated Cost: $10\n*   Mixing Paddle for Drill: 1 - Estimated Cost: $15\n*   Squeegee: 1 - Estimated Cost: $20\n*   Total Estimated Cost: $991"
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T05:25:35.677119Z"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
