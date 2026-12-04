@@ -43,6 +43,14 @@ Quick-reference review guide for evaluating and grading each agent against works
   - Evaluation Rubrics (`eval_config.yaml` with LLM-as-a-judge criteria and `custom_metrics.py` code metrics)
 - **How It Works**: Computes square footage via tools, adds a 10% material buffer for waste and pricing estimates, formats concise bulleted outputs, and uses the `agents-cli eval` Quality Flywheel to continuously grade task success, trajectory efficiency, and response quality.
 
+### [Challenge 5: Deployment — Gemini Enterprise Deployment](challenge-5-deployment/README.md)
+- **Role**: Provides a focused DIY home improvement assistant deployed directly to Google Agent Platform and registered for invocation inside Gemini Enterprise workspace.
+- **Components**:
+  - Single Root Agent (`app/agent.py` using `gemini-2.5-flash` on Vertex AI)
+  - Grounding Tool (`google_search` for real-time pricing and material specifications)
+  - Refusal Guardrail (Strict refusal logic rejecting all non-DIY queries)
+- **How It Works**: Deploys as a Vertex AI Reasoning Engine on Agent Runtime, registers natively with Gemini Enterprise via ADK `:streamQuery`, and provides grounded answers for DIY questions while strictly declining off-topic prompts.
+
 ---
 
 ## 🗂 Workshop Structure & Navigation
@@ -51,3 +59,4 @@ Quick-reference review guide for evaluating and grading each agent against works
 - **[Challenge 2: RAG](challenge-2-rag/README.md)**: Private BigQuery vector search and live web search grounding via `AgentTool`.
 - **[Challenge 3: MCP](challenge-3-mcp/README.md)**: Stdio `McpToolset` integration with custom Python FastMCP and OSRM routing servers.
 - **[Challenge 4: Evaluation](challenge-4-evaluation/README.md)**: Golden datasets, LLM-as-a-judge rubrics, trace scoring, and hill-climbing optimization reports ([HTML Report](challenge-4-evaluation/evaluation_comparison_report.html)).
+- **[Challenge 5: Deployment](challenge-5-deployment/README.md)**: Agent Runtime deployment and native ADK publishing to Gemini Enterprise.

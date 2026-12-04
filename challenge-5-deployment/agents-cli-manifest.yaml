@@ -1,0 +1,10 @@
+agent_framework: google-adk
+agent_directory: app
+agent_module: agent
+agent_variable: root_agent
+framework: google-adk
+name: challenge-5-deployment
+description: Simple DIY Assistant deployed to Agent Platform with Google Search
+acli_version: 1.8.0
+create_params:
+  deployment_target: agent_runtime
